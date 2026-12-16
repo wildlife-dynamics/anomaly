@@ -1,0 +1,606 @@
+{
+  "properties": {
+    "workflow_details": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Workflow Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Workflow Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "description": "Add information that will help to differentiate this workflow from another.",
+      "title": "Set Workflow Details"
+    },
+    "gee_client": {
+      "additionalProperties": false,
+      "properties": {
+        "data_source": {
+          "$ref": "#/$defs/GoogleEarthEngineConnection",
+          "description": "Select one of your configured data sources.",
+          "title": ""
+        }
+      },
+      "required": [
+        "data_source"
+      ],
+      "type": "object",
+      "title": "Select Google Earth Engine Data Source"
+    },
+    "er_client_name": {
+      "additionalProperties": false,
+      "properties": {
+        "data_source": {
+          "$ref": "#/$defs/EarthRangerConnection",
+          "description": "Select one of your configured data sources.",
+          "title": ""
+        }
+      },
+      "required": [
+        "data_source"
+      ],
+      "type": "object",
+      "title": "Select EarthRanger Data Source"
+    },
+    "baseline_range": {
+      "additionalProperties": false,
+      "properties": {
+        "historical_start": {
+          "description": "First day of the historic reference period",
+          "format": "date",
+          "title": "Historical Start",
+          "type": "string"
+        },
+        "current_start": {
+          "description": "First day of the analysis period. The reference period ends the day before, so no day is counted in both.",
+          "format": "date",
+          "title": "Current Start",
+          "type": "string"
+        },
+        "current_end": {
+          "description": "Last day of the analysis period, included",
+          "format": "date",
+          "title": "Current End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "historical_start",
+        "current_start",
+        "current_end"
+      ],
+      "type": "object",
+      "description": "The reference period sets what counts as normal. The analysis period is the stretch in which departures from normal are added up, and its last day is included. Choose a reference period long enough to cover several years of each season.",
+      "title": "Reference and Analysis Periods"
+    },
+    "anomaly_settings": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "default": "Albedo (MODIS MCD43A3, visible black-sky)",
+          "description": "Earth Engine dataset. Choose Custom to enter an image collection and band yourself.",
+          "enum": [
+            "Albedo (MODIS MCD43A3, visible black-sky)",
+            "NDVI (MODIS MYD13A1 16-day)",
+            "Custom"
+          ],
+          "title": "Dataset",
+          "type": "string"
+        },
+        "collection": {
+          "default": null,
+          "description": "Earth Engine image collection id, for example MODIS/061/MCD43A3. Only used for Custom.",
+          "title": "Collection",
+          "type": "string"
+        },
+        "band": {
+          "default": null,
+          "description": "Band to take anomalies of, for example Albedo_BSA_vis. Only used for Custom.",
+          "title": "Band",
+          "type": "string"
+        },
+        "scale_factor": {
+          "default": 1.0,
+          "description": "Multiplier that turns the stored band values into real units (MODIS bands are stored as scaled integers). Only used for Custom.",
+          "title": "Scale Factor",
+          "type": "number"
+        },
+        "baseline": {
+          "default": "month",
+          "description": "'overall' compares with one mean over the whole historic period. 'month' and 'modis_16_day' compare with the historic mean of the same calendar month or MODIS 16-day period, which removes the seasonal cycle.",
+          "enum": [
+            "overall",
+            "month",
+            "modis_16_day"
+          ],
+          "title": "Reference Value",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "description": "Choose the Earth Engine dataset and how the reference value is built.",
+      "required": [],
+      "title": "Dataset and Reference Value"
+    },
+    "groupers": {
+      "additionalProperties": false,
+      "properties": {
+        "groupers": {
+          "default": [
+            {
+              "index_name": "name"
+            }
+          ],
+          "description": "            Specify how the data should be grouped to create the views for your dashboard.\n            This field is optional; if left blank, all the data will appear in a single view.\n            ",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ValueGrouper"
+              }
+            ],
+            "title": "Group by"
+          },
+          "title": " ",
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "required": [],
+      "title": "Set Groupers"
+    },
+    "roi": {
+      "additionalProperties": false,
+      "properties": {
+        "spatial_features_group_name": {
+          "description": "Name of the spatial features group in EarthRanger whose polygons define the regions of interest.",
+          "title": "Spatial Features Group",
+          "type": "string",
+          "ecoscope:transform": [
+            {
+              "transformer": "EarthRangerEnumResolver",
+              "transformer_kws": {
+                "type": "spatial_feature_group",
+                "depends_on": "properties.er_client_name.properties.data_source.properties.name"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "spatial_features_group_name"
+      ],
+      "type": "object",
+      "title": "Load Region of Interest"
+    },
+    "persist_anomaly_data": {
+      "additionalProperties": false,
+      "properties": {
+        "filetypes": {
+          "default": [
+            "csv"
+          ],
+          "description": "The output format",
+          "items": {
+            "enum": [
+              "csv",
+              "parquet"
+            ],
+            "type": "string"
+          },
+          "title": "Filetypes",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "columns": {
+          "default": null,
+          "description": "Dataframe columns to persist, in this order. Leave empty to persist all columns.",
+          "ecoscope:advanced": true,
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object",
+      "title": "Persist Anomaly Data"
+    },
+    "Anomaly Map": {
+      "type": "object",
+      "description": "Configure the anomaly map base layers and overlay settings.",
+      "ecoscope:task_group": true,
+      "properties": {
+        "anomaly_tile": {
+          "additionalProperties": false,
+          "properties": {
+            "opacity": {
+              "default": 0.7,
+              "description": "Opacity of the layer (0.0 to 1.0).",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Opacity",
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object",
+          "title": ""
+        },
+        "base_maps": {
+          "additionalProperties": false,
+          "properties": {
+            "base_maps": {
+              "default": [
+                {
+                  "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                  "opacity": 1,
+                  "max_zoom": 20
+                }
+              ],
+              "description": "Select tile layers to use as base layers in map outputs. The first layer in the list will be the bottommost layer displayed.",
+              "ecoscope:advanced": true,
+              "items": {
+                "anyOf": [
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        "title": "Preset Layer URL",
+                        "type": "string",
+                        "const": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        "enum": [
+                          "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        ]
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Layer Opacity",
+                        "type": "number"
+                      }
+                    },
+                    "title": "Open Street Map",
+                    "type": "object"
+                  },
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                        "title": "Preset Layer URL",
+                        "type": "string",
+                        "const": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                        "enum": [
+                          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+                        ]
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Layer Opacity",
+                        "type": "number"
+                      }
+                    },
+                    "title": "Roadmap",
+                    "type": "object"
+                  },
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                        "title": "Preset Layer URL",
+                        "type": "string",
+                        "const": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                        "enum": [
+                          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                        ]
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Layer Opacity",
+                        "type": "number"
+                      }
+                    },
+                    "title": "Satellite",
+                    "type": "object"
+                  },
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                        "title": "Preset Layer URL",
+                        "type": "string",
+                        "const": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                        "enum": [
+                          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+                        ]
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Layer Opacity",
+                        "type": "number"
+                      }
+                    },
+                    "title": "Terrain",
+                    "type": "object"
+                  },
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://server.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
+                        "title": "Preset Layer URL",
+                        "type": "string",
+                        "const": "https://server.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
+                        "enum": [
+                          "https://server.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"
+                        ]
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Layer Opacity",
+                        "type": "number"
+                      }
+                    },
+                    "title": "USGS Hillshade",
+                    "type": "object"
+                  },
+                  {
+                    "description": "A tiled raster layer loaded on-demand from a URL template (e.g., base maps).",
+                    "properties": {
+                      "url": {
+                        "default": "https://example.tiles.com/{z}/{x}/{y}.png",
+                        "description": "The URL of a publicly accessible tiled raster service.",
+                        "pattern": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}([-a-zA-Z0-9()@:%_\\+.~#?&//=\\{\\}]*)",
+                        "title": "Custom Layer URL",
+                        "type": "string"
+                      },
+                      "opacity": {
+                        "default": 1,
+                        "description": "Set layer transparency from 1 (fully visible) to 0 (hidden).",
+                        "ecoscope:advanced": true,
+                        "maximum": 1,
+                        "minimum": 0,
+                        "title": "Custom Layer Opacity",
+                        "type": "number"
+                      },
+                      "max_zoom": {
+                        "default": 20,
+                        "description": "Set the maximum zoom level to fetch tiles for.",
+                        "title": "Custom Layer Max Zoom",
+                        "type": "integer"
+                      },
+                      "min_zoom": {
+                        "default": 0,
+                        "description": "Set the minimum zoom level to fetch tiles for.",
+                        "title": "Custom Layer Min Zoom",
+                        "type": "integer"
+                      }
+                    },
+                    "title": "Custom Layer (Advanced)",
+                    "type": "object"
+                  }
+                ],
+                "title": "Base Layer"
+              },
+              "title": "Map Base Layers",
+              "type": "array"
+            }
+          },
+          "type": "object",
+          "required": [],
+          "title": ""
+        }
+      }
+    },
+    "roi_html_layer": {
+      "additionalProperties": false,
+      "properties": {
+        "data_url": {
+          "default": null,
+          "description": "URL to a GeoJSON file to visualize.",
+          "title": "Data Url",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [],
+      "title": "Create ROI Outline Layer for HTML Map"
+    }
+  },
+  "$defs": {
+    "GoogleEarthEngineConnection": {
+      "properties": {
+        "name": {
+          "title": "Data Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "GoogleEarthEngineConnection",
+      "type": "object"
+    },
+    "EarthRangerConnection": {
+      "properties": {
+        "name": {
+          "title": "Data Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "EarthRangerConnection",
+      "type": "object"
+    },
+    "SpatialGrouper": {
+      "properties": {
+        "spatial_index_name": {
+          "title": "Spatial Regions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spatial_index_name"
+      ],
+      "title": "Spatial",
+      "type": "object"
+    },
+    "TemporalGrouper": {
+      "properties": {
+        "temporal_index": {
+          "oneOf": [
+            {
+              "const": "%Y",
+              "title": "Year (example: 2024)"
+            },
+            {
+              "const": "%B",
+              "title": "Month (example: September)"
+            },
+            {
+              "const": "%Y-%m",
+              "title": "Year and Month (example: 2023-01)"
+            },
+            {
+              "const": "%j",
+              "title": "Day of the year as a number (example: 365)"
+            },
+            {
+              "const": "%d",
+              "title": "Day of the month as a number (example: 31)"
+            },
+            {
+              "const": "%A",
+              "title": "Day of the week (example: Sunday)"
+            },
+            {
+              "const": "%H",
+              "title": "Hour (24-hour clock) as number (example: 22)"
+            },
+            {
+              "const": "%Y-%m-%d",
+              "title": "Date (example: 2025-01-31)"
+            }
+          ],
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temporal_index"
+      ],
+      "title": "Time",
+      "type": "object"
+    },
+    "ValueGrouper": {
+      "properties": {
+        "index_name": {
+          "title": "Category",
+          "type": "string",
+          "oneOf": [
+            {
+              "const": "name",
+              "title": "Region of Interest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "index_name"
+      ],
+      "title": "Category",
+      "type": "object"
+    }
+  },
+  "uiSchema": {
+    "workflow_details": {
+      "ui:order": [
+        "name",
+        "description"
+      ]
+    },
+    "baseline_range": {
+      "ui:order": [
+        "historical_start",
+        "current_start",
+        "current_end"
+      ]
+    },
+    "anomaly_settings": {
+      "ui:order": [
+        "dataset",
+        "collection",
+        "band",
+        "scale_factor",
+        "baseline"
+      ]
+    },
+    "persist_anomaly_data": {
+      "ui:order": [
+        "filetypes",
+        "columns"
+      ]
+    },
+    "Anomaly Map": {
+      "ui:order": [
+        "anomaly_tile",
+        "base_maps"
+      ],
+      "base_maps": {
+        "base_maps": {
+          "items": {
+            "ui:options": {
+              "label": false
+            }
+          }
+        }
+      }
+    },
+    "ui:order": [
+      "workflow_details",
+      "gee_client",
+      "er_client_name",
+      "baseline_range",
+      "anomaly_settings",
+      "groupers",
+      "roi",
+      "persist_anomaly_data",
+      "Anomaly Map",
+      "roi_html_layer"
+    ]
+  },
+  "additionalProperties": false
+}
