@@ -44,11 +44,10 @@ requirements:
   - name: ecoscope-platform
     version: ">=2.47.0, <2.48.0"
     channel: https://repo.prefix.dev/ecoscope-workflows/
-  # DEV MODE: workflow-local task package (./tasks). Replaced by a released library pin
-  # before publish (CI rejects path:/editable:).
+  # Workflow-local task package (./tasks), published to the custom channel by publish.yml.
   - name: anomaly-tasks
-    path: /Users/la/afp/anomaly/tasks
-    editable: true
+    version: "==0.1.0rc1"
+    channel: https://repo.prefix.dev/ecoscope-workflows-custom/
   # ecoscope-platform already declares this exact pydeck dependency. It is re-stated
   # here as a workaround for a known issue, as in the ndvi workflow:
   # https://github.com/wildlife-dynamics/wt/issues/167#issuecomment-4451993697
