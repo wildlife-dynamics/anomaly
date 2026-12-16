@@ -7,7 +7,8 @@ base:
     in opposite directions, and show no seasonal wave before it.
   mock_io: true
   mock_io_overrides:
-    anomaly_tasks._series.get_ee_series: dev/fixtures/series/series.parquet
+    anomaly_tasks.get_ee_series: dev/fixtures/series/series.parquet
+    anomaly_tasks.create_anomaly_tile: dev/fixtures/tile/tile.json
   params:
     workflow_details:
       name: "Anomaly Workflow"
@@ -39,7 +40,8 @@ overall:
   description: Same fixture and periods, one mean over the whole reference period.
   mock_io: true
   mock_io_overrides:
-    anomaly_tasks._series.get_ee_series: dev/fixtures/series/series.parquet
+    anomaly_tasks.get_ee_series: dev/fixtures/series/series.parquet
+    anomaly_tasks.create_anomaly_tile: dev/fixtures/tile/tile.json
   params:
     workflow_details:
       name: "Anomaly Workflow"
