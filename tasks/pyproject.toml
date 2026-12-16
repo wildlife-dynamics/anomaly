@@ -1,0 +1,28 @@
+[project]
+name = "anomaly-tasks"
+dynamic = ["version"]
+requires-python = ">=3.10"
+description = "Workflow-local tasks for the Anomaly workflow."
+license = { text = "BSD-3-Clause" }
+dependencies = ["pandas", "pydantic", "wt-registry"]
+
+[project.entry-points."wt_registry"]
+anomaly_tasks = "anomaly_tasks"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+# The git repository root is one level up from this package.
+[tool.hatch.version.raw-options]
+root = ".."
+
+[tool.hatch.build.targets.wheel]
+packages = ["anomaly_tasks"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,67 @@
+base:
+  name: Base
+  description: >-
+    Mocked IO. The Earth Engine series is a fixture (dev/fixtures/series/series.parquet): two zones, a 16-day
+    series from 2005 to 2024 around a seasonal cycle, with Zone A about 0.01 below its reference and Zone B
+    about 0.01 above it from 2020. With the month reference both lines should drift away from zero from 2020,
+    in opposite directions, and show no seasonal wave before it.
+  mock_io: true
+  mock_io_overrides:
+    anomaly_tasks._series.get_ee_series: dev/fixtures/series/series.parquet
+  params:
+    workflow_details:
+      name: "Anomaly Workflow"
+      description: "Cumulative anomaly against a historic reference."
+    gee_client:
+      data_source:
+        name: "ecoscope_poc"
+    er_client_name:
+      data_source:
+        name: "mep_dev"
+    baseline_range:
+      historical_start: "2005-01-01"
+      current_start: "2020-01-01"
+      current_end: "2024-12-31"
+    anomaly_settings:
+      dataset: "Albedo (MODIS MCD43A3, visible black-sky)"
+      baseline: "month"
+    groupers:
+      groupers:
+        - index_name: "name"
+    roi:
+      spatial_features_group_name: "SpatialGrouperTest"
+    base_maps:
+      base_maps:
+        - url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+
+overall:
+  name: Overall reference
+  description: Same fixture and periods, one mean over the whole reference period.
+  mock_io: true
+  mock_io_overrides:
+    anomaly_tasks._series.get_ee_series: dev/fixtures/series/series.parquet
+  params:
+    workflow_details:
+      name: "Anomaly Workflow"
+      description: "Cumulative anomaly against one overall mean."
+    gee_client:
+      data_source:
+        name: "ecoscope_poc"
+    er_client_name:
+      data_source:
+        name: "mep_dev"
+    baseline_range:
+      historical_start: "2005-01-01"
+      current_start: "2020-01-01"
+      current_end: "2024-12-31"
+    anomaly_settings:
+      dataset: "Albedo (MODIS MCD43A3, visible black-sky)"
+      baseline: "overall"
+    groupers:
+      groupers:
+        - index_name: "name"
+    roi:
+      spatial_features_group_name: "SpatialGrouperTest"
+    base_maps:
+      base_maps:
+        - url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"

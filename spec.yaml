@@ -1,12 +1,427 @@
-id:  # Unique workflow identifier (kebab-case)
-requirements: # Package dependencies with channels
-  - name: ecoscope-workflows-core
-    version: "0.18.0"
-    channel: https://repo.prefix.dev/ecoscope-workflows/
+id: anomaly
 
-# List of tasks in execution order
+metadata:
+  name: Anomaly Workflow
+  description: >-
+    Measure how far an Earth Engine variable, such as albedo, NDVI or sea surface
+    temperature, departs from its historic average for each region of interest. The
+    reference is the mean of a historic period, optionally taken separately for each
+    month or MODIS 16-day period so the seasonal cycle does not show up as an anomaly.
+    Shown as a cumulative anomaly plot and a map, and exported as a data file.
+  maintainers:
+    - name: Rodney Omukuti
+      email: rodney@wildlifedynamics.com
+      role: owner
+  outputs:
+    - name: Anomaly Plot
+      type: plot
+      description: >-
+        A line plot of the cumulative anomaly over the analysis period for each
+        region of interest, around a zero line.
+      indicators:
+        - name: Cumulative Anomaly
+    - name: Anomaly Map
+      type: map
+      description: >-
+        An interactive map of the cumulative anomaly for each pixel of the region of
+        interest, on a scale centred on zero.
+      indicators:
+        - name: Cumulative Anomaly
+    - name: Anomaly Data
+      type: file
+      description: >-
+        A file with the reference value, difference and cumulative anomaly for each
+        image and region of interest.
+      indicators:
+        - name: Cumulative Anomaly
+  license: BSD-3-Clause
+  repository: https://github.com/wildlife-dynamics/anomaly
+  documentation: https://github.com/wildlife-dynamics/anomaly#readme
+  readme: README.md
+  keywords: [anomaly, earth engine, albedo, ndvi, sea surface temperature]
+
+requirements:
+  - name: ecoscope-platform
+    version: ">=2.47.0, <2.48.0"
+    channel: https://repo.prefix.dev/ecoscope-workflows/
+  # DEV MODE: workflow-local task package (./tasks). Replaced by a released library pin
+  # before publish (CI rejects path:/editable:).
+  - name: anomaly-tasks
+    path: /Users/la/afp/anomaly/tasks
+    editable: true
+  # ecoscope-platform already declares this exact pydeck dependency. It is re-stated
+  # here as a workaround for a known issue, as in the ndvi workflow:
+  # https://github.com/wildlife-dynamics/wt/issues/167#issuecomment-4451993697
+  - name: pydeck
+    version: 0.9.2
+    channel: conda-forge
+
+rjsf-overrides:
+  $defs:
+    ValueGrouper.properties.index_name.oneOf: [
+      {"const": "name", "title": "Region of Interest"},
+    ]
+  properties:
+    groupers.properties.groupers.items.anyOf: [
+      {"$ref": "#/$defs/ValueGrouper"},
+    ]
+    groupers.properties.groupers.default: [
+      {"index_name": "name"},
+    ]
+    baseline_range.title: "Reference and Analysis Periods"
+    baseline_range.description: "The reference period sets what counts as normal. The analysis period is the stretch in which departures from normal are added up, and its last day is included. Choose a reference period long enough to cover several years of each season."
+    anomaly_settings.title: "Dataset and Reference Value"
+    anomaly_settings.properties.baseline.enum: ["overall", "month", "modis_16_day"]
+    roi.properties.spatial_features_group_name.title: "Spatial Features Group"
+    roi.properties.spatial_features_group_name.description: "Name of the spatial features group in EarthRanger whose polygons define the regions of interest."
+    roi.properties.spatial_features_group_name.ecoscope:transform:
+      - transformer: EarthRangerEnumResolver
+        transformer_kws:
+          type: spatial_feature_group
+          depends_on: properties.er_client_name.properties.data_source.properties.name
+    persist_anomaly_data.properties.filetypes.default: ["csv"]
+    persist_anomaly_data.properties.filetypes.items.enum: ["csv", "parquet"]
+    Anomaly Map.properties.anomaly_tile.properties.opacity.default: 0.7
+    Anomaly Map.properties.base_maps.properties.base_maps.title: "Map Base Layers"
+    Anomaly Map.properties.base_maps.properties.base_maps.default: [
+      {"url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "opacity": 1, "max_zoom": 20},
+    ]
+  uiSchema:
+    Anomaly Map.base_maps.base_maps.items.ui:options.label: false
+
+task-instance-defaults:
+  skipif:
+    conditions:
+      - any_is_empty_df
+      - any_dependency_skipped
+
 workflow:
-  - name:  # Display name used for the configuration form UI
-    description:  # Description used for the configuration form
-    id:  # Unique task identifier (snake_case)
-    task:  # Function name from task library
+  - name: Set Workflow Details
+    id: workflow_details
+    task: set_workflow_details
+  - name: Select Google Earth Engine Data Source
+    id: gee_client
+    task: set_gee_connection
+  - name: Select EarthRanger Data Source
+    id: er_client_name
+    task: set_er_connection
+  - name: Reference and Analysis Periods
+    id: baseline_range
+    task: set_baseline_time_range
+  - name: Dataset and Reference Value
+    id: anomaly_settings
+    task: set_anomaly_settings
+  - name: Set Groupers
+    id: groupers
+    task: set_groupers
+  - name: Load Region of Interest
+    id: roi
+    task: get_spatial_features_group
+    partial:
+      client: ${{ workflow.er_client_name.return }}
+  - name: Split ROIs by Group
+    id: split_roi_groups
+    task: split_groups
+    partial:
+      df: ${{ workflow.roi.return }}
+      groupers: ${{ workflow.groupers.return }}
+  - name: Get Earth Engine Series
+    id: ee_series
+    task: get_ee_series
+    partial:
+      client: ${{ workflow.gee_client.return }}
+      baseline_time_range: ${{ workflow.baseline_range.return }}
+      settings: ${{ workflow.anomaly_settings.return }}
+      scale: 500.0
+    mapvalues:
+      argnames: roi
+      argvalues: ${{ workflow.split_roi_groups.return }}
+  - name: Calculate Anomaly
+    id: anomaly_calc
+    task: calculate_anomaly
+    partial:
+      baseline_time_range: ${{ workflow.baseline_range.return }}
+      settings: ${{ workflow.anomaly_settings.return }}
+      value_column: value
+      time_column: time
+      name_column: name
+      weight_by_days: false
+    mapvalues:
+      argnames: df
+      argvalues: ${{ workflow.ee_series.return }}
+  - name: Persist Anomaly Data
+    id: persist_anomaly_data
+    task: persist_df_wrapper
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      sanitize: true
+      filename_prefix: anomaly
+    mapvalues:
+      argnames: df
+      argvalues: ${{ workflow.anomaly_calc.return }}
+  - name: Draw Anomaly Chart
+    id: draw_anomaly
+    task: draw_anomaly_chart
+    partial:
+      baseline_time_range: ${{ workflow.baseline_range.return }}
+      settings: ${{ workflow.anomaly_settings.return }}
+      output_type: html
+      title: "Cumulative Anomaly"
+      y_axis_title: "Cumulative anomaly"
+    mapvalues:
+      argnames: dataframe
+      argvalues: ${{ workflow.anomaly_calc.return }}
+  - name: Persist Anomaly Chart as Text
+    id: persist_anomaly_chart
+    task: persist_text
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+    mapvalues:
+      argnames: text
+      argvalues: ${{ workflow.draw_anomaly.return }}
+  - name: Create Anomaly Chart Widget
+    id: anomaly_chart_widget
+    task: create_plot_widget_single_view
+    skipif:
+      conditions:
+        - never
+    partial:
+      title: "Cumulative Anomaly"
+    map:
+      argnames: [view, data]
+      argvalues: ${{ workflow.persist_anomaly_chart.return }}
+  - name: Merge Anomaly Chart Widget Views
+    id: grouped_anomaly_widget
+    task: merge_widget_views
+    skipif:
+      conditions:
+        - never
+    partial:
+      widgets: ${{ workflow.anomaly_chart_widget.return }}
+  - title: Anomaly Map
+    type: task-group
+    description: >-
+      Configure the anomaly map base layers and overlay settings.
+    tasks:
+      - name: ""
+        id: anomaly_tile
+        task: create_anomaly_tile
+        partial:
+          client: ${{ workflow.gee_client.return }}
+          baseline_time_range: ${{ workflow.baseline_range.return }}
+          settings: ${{ workflow.anomaly_settings.return }}
+          scale: 500
+          palette: null
+          root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+          filename_prefix: anomaly_geotiff
+        mapvalues:
+          argnames: roi
+          argvalues: ${{ workflow.split_roi_groups.return }}
+      - name: ""
+        id: base_maps
+        task: set_base_maps
+  # EarthRanger spatial features carry no CRS guarantee and the pydeck data_url
+  # path does no reprojection, so pin the ROI to EPSG:4326 before persisting.
+  - name: Convert ROI CRS
+    id: roi_crs
+    task: convert_crs
+    partial:
+      crs: "EPSG:4326"
+    mapvalues:
+      argnames: df
+      argvalues: ${{ workflow.split_roi_groups.return }}
+  - name: Persist ROI to Parquet
+    id: persist_roi_parquet
+    task: persist_geoarrow_for_pydeck
+    skipif:
+      conditions:
+        - any_is_empty_df
+        - any_dependency_skipped
+        - all_geometry_are_none
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      filename: null
+    mapvalues:
+      argnames: gdf
+      argvalues: ${{ workflow.roi_crs.return }}
+  - name: Combine ROI and Data URL
+    id: combine_roi_gdf_and_url
+    task: groupbykey
+    skipif:
+      conditions:
+        - any_keyed_iterables_are_skips
+      unpack_depth: 1
+    partial:
+      iterables:
+        - ${{ workflow.roi_crs.return }}
+        - ${{ workflow.persist_roi_parquet.return }}
+  - name: Create ROI Boundary Layer
+    id: roi_boundary_layer
+    task: create_geoarrow_polygon_layer
+    skipif:
+      conditions:
+        - any_is_empty_df
+        - any_dependency_skipped
+        - all_geometry_are_none
+    partial:
+      layer_style:
+        get_line_color: [0, 128, 0, 255]
+        get_line_width: 2
+        opacity: 1.0
+        stroked: true
+        filled: false
+        line_width_units: pixels
+      legend: null
+      zoom: false
+      tooltip_columns: null
+    mapvalues:
+      argnames: [geodataframe, data_url]
+      argvalues: ${{ workflow.combine_roi_gdf_and_url.return }}
+  - name: Merge Tile Layers
+    id: merged_tile_layers
+    task: merge_tile_layers
+    partial:
+      base_layers: ${{ workflow.base_maps.return }}
+    mapvalues:
+      argnames: overlay
+      argvalues: ${{ workflow.anomaly_tile.return }}
+  - name: Combine Map Layers
+    id: anomaly_map_layers
+    task: groupbykey
+    partial:
+      iterables:
+        - ${{ workflow.roi_boundary_layer.return }}
+        - ${{ workflow.merged_tile_layers.return }}
+  - name: Draw Anomaly Map
+    id: anomaly_map
+    task: draw_map
+    partial:
+      static: false
+      title: null
+      legend_style: null
+      max_zoom: 20
+      view_state: null
+      output_type: json
+    mapvalues:
+      argnames: [geo_layers, tile_layers]
+      argvalues: ${{ workflow.anomaly_map_layers.return }}
+  - name: Create Anomaly Map Widget
+    id: anomaly_map_widget
+    task: create_map_v2_widget_single_view
+    skipif:
+      conditions:
+        - never
+    partial:
+      title: "Anomaly Map"
+    map:
+      argnames: [view, data]
+      argvalues: ${{ workflow.anomaly_map.return }}
+  - name: Merge Anomaly Map Widget Views
+    id: grouped_anomaly_map_widget
+    task: merge_widget_views
+    skipif:
+      conditions:
+        - never
+    partial:
+      widgets: ${{ workflow.anomaly_map_widget.return }}
+  # The dashboard map is deck.gl JSON. The Files tab gets the same map as a standalone HTML
+  # page, so the outline is drawn from the geodataframe itself: a file:// URL cannot be
+  # fetched from a page that is opened from disk.
+  - name: Create ROI Outline Layer for HTML Map
+    id: roi_html_layer
+    task: create_polygon_layer_pydeck
+    skipif:
+      conditions:
+        - any_is_empty_df
+        - any_dependency_skipped
+        - all_geometry_are_none
+    partial:
+      layer_style:
+        get_line_color: [0, 128, 0, 255]
+        get_line_width: 2
+        opacity: 1.0
+        stroked: true
+        filled: false
+        line_width_units: pixels
+      legend: null
+      zoom: false
+      tooltip_columns: null
+    mapvalues:
+      argnames: geodataframe
+      argvalues: ${{ workflow.roi_crs.return }}
+  - name: Combine HTML Map Layers
+    id: anomaly_html_map_layers
+    task: groupbykey
+    partial:
+      iterables:
+        - ${{ workflow.roi_html_layer.return }}
+        - ${{ workflow.merged_tile_layers.return }}
+  - name: Draw Anomaly Map as HTML
+    id: anomaly_map_html
+    task: draw_map
+    partial:
+      static: false
+      title: null
+      legend_style: null
+      max_zoom: 20
+      view_state: null
+      output_type: html
+    mapvalues:
+      argnames: [geo_layers, tile_layers]
+      argvalues: ${{ workflow.anomaly_html_map_layers.return }}
+  - name: Persist Anomaly Map as Text
+    id: persist_anomaly_map
+    task: persist_text
+    partial:
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+    mapvalues:
+      argnames: text
+      argvalues: ${{ workflow.anomaly_map_html.return }}
+  - name: Combine Result Files
+    id: anomaly_file_paths
+    task: groupbykey
+    partial:
+      iterables:
+        - ${{ workflow.persist_anomaly_data.return }}
+        - ${{ workflow.persist_anomaly_chart.return }}
+        - ${{ workflow.persist_anomaly_map.return }}
+  - name: Collect Result Files
+    id: collect_files
+    task: collect_result_files
+    skipif:
+      conditions:
+        - never
+    mapvalues:
+      argnames: paths
+      argvalues: ${{ workflow.anomaly_file_paths.return }}
+  - name: Create Anomaly File View
+    id: anomaly_files
+    task: create_files_single_view
+    skipif:
+      conditions:
+        - never
+    map:
+      argnames: [view, files]
+      argvalues: ${{ workflow.collect_files.return }}
+  - name: Merge Anomaly File Views
+    id: grouped_anomaly_files
+    task: merge_file_views
+    skipif:
+      conditions:
+        - never
+    partial:
+      files: ${{ workflow.anomaly_files.return }}
+  - name: Create a Dashboard
+    id: anomaly_dashboard
+    task: gather_dashboard
+    skipif:
+      conditions:
+        - never
+    partial:
+      details: ${{ workflow.workflow_details.return }}
+      widgets:
+        - ${{ workflow.grouped_anomaly_widget.return }}
+        - ${{ workflow.grouped_anomaly_map_widget.return }}
+      groupers: ${{ workflow.groupers.return }}
+      time_range: null
+      files: ${{ workflow.grouped_anomaly_files.return }}
