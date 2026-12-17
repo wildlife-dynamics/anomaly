@@ -3,7 +3,12 @@ from datetime import date, timezone
 import pandas as pd
 import pytest
 from anomaly_tasks import set_baseline_time_range
-from anomaly_tasks._map import check_map_baseline, legend_labels, symmetric_limits
+from anomaly_tasks._map import (
+    check_map_baseline,
+    group_times_by_key,
+    legend_labels,
+    symmetric_limits,
+)
 from anomaly_tasks._plot import anomaly_figure_spec, window_subtitle
 
 UTC = timezone.utc
@@ -106,6 +111,33 @@ def test_legend_runs_from_minus_to_plus_limit_with_middle_zero():
 
 
 def test_map_baseline_check_names_supported_values():
-    check_map_baseline("month")
+    for unit in ("overall", "month", "week", "day_of_year", "modis_16_day"):
+        check_map_baseline(unit)
     with pytest.raises(ValueError, match="overall"):
-        check_map_baseline("week")
+        check_map_baseline("decade")
+
+
+def _ms(*days: str) -> list[int]:
+    return [int(pd.Timestamp(d, tz="UTC").timestamp() * 1000) for d in days]
+
+
+def test_map_groups_images_by_iso_week_like_the_chart():
+    times = _ms("2024-01-01", "2024-01-07", "2024-01-08", "2024-12-30")
+    groups = group_times_by_key(times, "week")
+    assert groups[1] == [
+        times[0],
+        times[1],
+        times[3],
+    ]  # 30 Dec 2024 is ISO week 1 of 2025
+    assert groups[2] == [times[2]]
+
+
+def test_map_groups_images_by_day_of_year():
+    times = _ms("2023-03-01", "2024-03-01", "2024-02-29")
+    groups = group_times_by_key(times, "day_of_year")
+    assert groups[60] == [times[2], times[0]] or groups[60] == [times[0], times[2]]
+    assert groups[61] == [times[1]]
+
+
+def test_map_groups_nothing_for_no_images():
+    assert group_times_by_key([], "week") == {}

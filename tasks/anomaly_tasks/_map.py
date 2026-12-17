@@ -1,6 +1,7 @@
 import hashlib
 from typing import Annotated
 
+import pandas as pd
 from ecoscope.platform.annotations import (  # type: ignore[import-untyped]
     AdvancedField,
     AnyGeoDataFrame,
@@ -22,6 +23,7 @@ from pydantic.json_schema import SkipJsonSchema
 from wt_registry import register
 
 from ._config import AnomalySettings
+from ._core import grouping_key
 
 # red (below the reference) through yellow (at the reference) to green (above it)
 DEFAULT_PALETTE = [
@@ -34,7 +36,11 @@ DEFAULT_PALETTE = [
     "#1a9850",
 ]
 
-_MAP_BASELINES = ("overall", "month", "modis_16_day")
+_MAP_BASELINES = ("overall", "month", "week", "day_of_year", "modis_16_day")
+
+# Week and day of year are grouped from the image dates (ISO weeks, as in the chart), so the map
+# and the chart always agree on which historic images make up a reference.
+_GROUPED_ON_CLIENT = ("week", "day_of_year")
 
 
 def check_map_baseline(baseline: str) -> None:
@@ -65,6 +71,50 @@ def legend_labels(limit: float, palette: list[str]) -> list[tuple[str, str]]:
         (f"{lo + 2 * limit * i / (n - 1):.3g}", colour)
         for i, colour in enumerate(palette)
     ]
+
+
+def group_times_by_key(times_ms: list[int], unit: str) -> dict[int, list[int]]:
+    """Image timestamps (ms since epoch) grouped by the reference key of a baseline unit."""
+    if not times_ms:
+        return {}
+    stamps = pd.Series(pd.to_datetime(times_ms, unit="ms", utc=True))
+    keys = grouping_key(stamps, unit)  # type: ignore[arg-type]
+    groups: dict[int, list[int]] = {}
+    for key, ms in zip(keys, times_ms):
+        groups.setdefault(int(key), []).append(int(ms))
+    return groups
+
+
+def _grouped_cumulative(ee, historic, current, unit):  # noqa: ANN001, ANN202
+    """Per-pixel cumulative anomaly with one reference per week or day of year.
+
+    For each group the analysis images are summed and the group's reference, times the number of
+    images, is taken off. Groups with no historic image (for example week 53, or 29 February when
+    the reference years have none) add nothing, as in the chart.
+    """
+    hist = group_times_by_key(
+        historic.aggregate_array("system:time_start").getInfo(), unit
+    )
+    now = group_times_by_key(
+        current.aggregate_array("system:time_start").getInfo(), unit
+    )
+    parts = []
+    for key, current_times in now.items():
+        historic_times = hist.get(key)
+        if not historic_times:
+            continue
+        reference = historic.filter(
+            ee.Filter.inList("system:time_start", historic_times)
+        ).mean()
+        total = current.filter(
+            ee.Filter.inList("system:time_start", current_times)
+        ).sum()
+        parts.append(total.subtract(reference.multiply(len(current_times))))
+    if not parts:
+        raise ValueError(
+            "No analysis image has a matching image in the reference period for this reference value."
+        )
+    return ee.ImageCollection.fromImages(parts).sum()
 
 
 @register(tags=["io"])
@@ -120,8 +170,8 @@ def create_anomaly_tile(
     """Per-pixel cumulative anomaly over the analysis period, as a map layer and a GeoTIFF.
 
     Each image in the analysis period has its reference subtracted at every pixel, and the differences are
-    added up. The reference is the mean of the historic period, taken overall, per calendar month or per
-    MODIS 16-day period. Colours run from red (below the reference) to green (above it) and are centred on
+    added up. The reference is the mean of the historic period, taken overall, per calendar month, per ISO
+    week, per day of year or per MODIS 16-day period. Colours run from red (below the reference) to green (above it) and are centred on
     zero. Large regions can exceed Earth Engine's memory limits; use a coarser scale or a smaller region.
     """
     import base64
@@ -144,7 +194,10 @@ def create_anomaly_tile(
     historic = base.filterDate(hs, cs)
     current = base.filterDate(cs, ce)
 
-    if baseline == "overall":
+    diff = None
+    if baseline in _GROUPED_ON_CLIENT:
+        pass  # summed from client-side groups below
+    elif baseline == "overall":
         reference = historic.mean()
 
         def diff(img):
@@ -177,7 +230,12 @@ def create_anomaly_tile(
             ref = ee.Image(refs.filter(ee.Filter.eq("key", key)).first())
             return img.subtract(ref).copyProperties(img, ["system:time_start"])
 
-    cumulative = current.map(diff).sum().multiply(factor).clip(ee_geometry)
+    summed = (
+        _grouped_cumulative(ee, historic, current, baseline)
+        if baseline in _GROUPED_ON_CLIENT
+        else current.map(diff).sum()
+    )
+    cumulative = summed.multiply(factor).clip(ee_geometry)
 
     stats = cumulative.reduceRegion(
         reducer=ee.Reducer.minMax(), geometry=ee_geometry, bestEffort=True, scale=scale

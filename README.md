@@ -33,7 +33,7 @@ For every region of interest:
 | **Spatial Features Group** | The EarthRanger group whose polygons are the regions. Each polygon is analysed on its own. |
 | **Reference and Analysis Periods** | Three dates: *historical start*, *current start* and *current end*. The reference is the time from the historical start up to (not including) the current start. The analysis runs from the current start to the current end, and **the last day you choose is included**. |
 | **Dataset** | *Albedo* (MODIS MCD43A3, visible black-sky), *NDVI* (MODIS MYD13A1, 16-day) or *Custom*. Presets are converted to real units. For Custom, enter the Earth Engine collection id, the band and a scale factor that turns stored values into real units. |
-| **Reference Value** | *month*: compare each image with the average of the same calendar month in the reference period (removes the seasonal cycle). *modis_16_day*: the same, by MODIS 16-day period. *overall*: one average for the whole reference period. |
+| **Reference Value** | *month*: compare each image with the average of the same calendar month in the reference period (removes the seasonal cycle). *week* (ISO week), *day_of_year* and *modis_16_day* do the same by week, by day of the year or by MODIS 16-day period. *overall*: one average for the whole reference period. A week or day with no image in the reference period (for example week 53) adds nothing. |
 | **Group by** | Leave as Region of Interest. |
 | **Files to save** | CSV, Parquet or both. |
 | **Map opacity and base layers** | Appearance of the map. |

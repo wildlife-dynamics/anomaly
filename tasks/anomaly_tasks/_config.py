@@ -91,9 +91,9 @@ def set_anomaly_settings(
         Field(
             title="Reference Value",
             description=(
-                "'overall' compares with one mean over the whole historic period. 'month' and 'modis_16_day' "
-                "compare with the historic mean of the same calendar month or MODIS 16-day period, which "
-                "removes the seasonal cycle."
+                "'overall' compares with one mean over the whole historic period. 'month', 'week', "
+                "'day_of_year' and 'modis_16_day' compare with the historic mean of the same calendar month, "
+                "ISO week, day of year or MODIS 16-day period, which removes the seasonal cycle."
             ),
         ),
     ] = "month",
