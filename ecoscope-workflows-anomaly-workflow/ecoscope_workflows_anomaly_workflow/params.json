@@ -84,38 +84,44 @@
     "anomaly_settings": {
       "additionalProperties": false,
       "properties": {
-        "dataset": {
-          "default": "Albedo (MODIS MCD43A3, visible black-sky)",
-          "description": "Earth Engine dataset. Choose Custom to enter an image collection and band yourself.",
-          "enum": [
-            "Albedo (MODIS MCD43A3, visible black-sky)",
-            "NDVI (MODIS MYD13A1 16-day)",
-            "Custom"
-          ],
-          "title": "Dataset",
-          "type": "string"
-        },
         "collection": {
-          "default": null,
-          "description": "Earth Engine image collection id, for example MODIS/061/MCD43A3. Only used for Custom.",
+          "default": "MODIS/061/MCD43A3",
+          "description": "Earth Engine image collection. MCD43A3: albedo. MYD13A1: NDVI and EVI. MOD11A1: land surface temperature.",
+          "enum": [
+            "MODIS/061/MCD43A3",
+            "MODIS/061/MYD13A1",
+            "MODIS/061/MOD11A1"
+          ],
           "title": "Collection",
           "type": "string"
         },
         "band": {
-          "default": null,
-          "description": "Band to take anomalies of, for example Albedo_BSA_vis. Only used for Custom.",
+          "default": "Albedo_BSA_vis",
+          "description": "Band to take anomalies of. It must belong to the collection: Albedo_* with MCD43A3, NDVI or EVI with MYD13A1, LST_* with MOD11A1.",
+          "enum": [
+            "Albedo_BSA_vis",
+            "Albedo_BSA_nir",
+            "Albedo_BSA_shortwave",
+            "Albedo_WSA_vis",
+            "Albedo_WSA_nir",
+            "Albedo_WSA_shortwave",
+            "NDVI",
+            "EVI",
+            "LST_Day_1km",
+            "LST_Night_1km"
+          ],
           "title": "Band",
           "type": "string"
         },
-        "scale_factor": {
-          "default": 1.0,
-          "description": "Multiplier that turns the stored band values into real units (MODIS bands are stored as scaled integers). Only used for Custom.",
-          "title": "Scale Factor",
-          "type": "number"
+        "mask_water": {
+          "default": false,
+          "description": "Leave lakes and other water out of the calculation and the map. MYD13A1 uses the product's own land/water flag; other collections use the MODIS MOD44W land/water mask.",
+          "title": "Mask Water Bodies",
+          "type": "boolean"
         },
         "baseline": {
           "default": "month",
-          "description": "'overall' compares with one mean over the whole historic period. 'month' and 'modis_16_day' compare with the historic mean of the same calendar month or MODIS 16-day period, which removes the seasonal cycle.",
+          "description": "'overall' compares with one mean over the whole historic period. 'month', 'week', 'day_of_year' and 'modis_16_day' compare with the historic mean of the same calendar month, ISO week, day of year or MODIS 16-day period, which removes the seasonal cycle.",
           "enum": [
             "overall",
             "month",
@@ -128,7 +134,7 @@
         }
       },
       "type": "object",
-      "description": "Choose the Earth Engine dataset and how the reference value is built.",
+      "description": "Choose the Earth Engine collection and band, and how the reference value is built.",
       "required": [],
       "title": "Dataset and Reference Value"
     },
@@ -528,10 +534,9 @@
     },
     "anomaly_settings": {
       "ui:order": [
-        "dataset",
         "collection",
         "band",
-        "scale_factor",
+        "mask_water",
         "baseline"
       ]
     },
