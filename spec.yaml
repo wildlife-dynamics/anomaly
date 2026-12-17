@@ -46,7 +46,7 @@ requirements:
     channel: https://repo.prefix.dev/ecoscope-workflows/
   # Workflow-local task package (./tasks), published to the custom channel by publish.yml.
   - name: anomaly-tasks
-    version: "==0.1.0rc1"
+    version: "==0.1.0rc2"
     channel: https://repo.prefix.dev/ecoscope-workflows-custom/
   # ecoscope-platform already declares this exact pydeck dependency. It is re-stated
   # here as a workaround for a known issue, as in the ndvi workflow:
@@ -70,7 +70,7 @@ rjsf-overrides:
     baseline_range.title: "Reference and Analysis Periods"
     baseline_range.description: "The reference period sets what counts as normal. The analysis period is the stretch in which departures from normal are added up, and its last day is included. Choose a reference period long enough to cover several years of each season."
     anomaly_settings.title: "Dataset and Reference Value"
-    anomaly_settings.properties.baseline.enum: ["overall", "month", "modis_16_day"]
+    anomaly_settings.properties.baseline.enum: ["overall", "month", "week", "day_of_year", "modis_16_day"]
     roi.properties.spatial_features_group_name.title: "Spatial Features Group"
     roi.properties.spatial_features_group_name.description: "Name of the spatial features group in EarthRanger whose polygons define the regions of interest."
     roi.properties.spatial_features_group_name.ecoscope:transform:
@@ -155,6 +155,7 @@ workflow:
       root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
       sanitize: true
       filename_prefix: anomaly
+      columns: []
     mapvalues:
       argnames: df
       argvalues: ${{ workflow.anomaly_calc.return }}
@@ -343,6 +344,7 @@ workflow:
         filled: false
         line_width_units: pixels
       legend: null
+      data_url: null
       zoom: false
       tooltip_columns: null
     mapvalues:

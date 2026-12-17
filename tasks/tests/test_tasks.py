@@ -79,12 +79,21 @@ def test_dates_out_of_order_rejected():
         )
 
 
-def test_settings_task_returns_resolved_preset():
-    s = set_anomaly_settings(dataset="NDVI (MODIS MYD13A1 16-day)", baseline="overall")
+def test_settings_task_returns_resolved_settings():
+    s = set_anomaly_settings(
+        collection="MODIS/061/MYD13A1", band="NDVI", mask_water=True, baseline="overall"
+    )
     assert s.resolved() == ("MODIS/061/MYD13A1", "NDVI", 0.0001)
     assert s.baseline == "overall"
+    assert s.mask_water is True
 
 
-def test_settings_task_rejects_incomplete_custom():
-    with pytest.raises(ValueError, match="custom"):
-        set_anomaly_settings(dataset="Custom", collection="X/Y")
+def test_settings_task_rejects_band_from_another_collection():
+    with pytest.raises(ValueError, match="not in"):
+        set_anomaly_settings(collection="MODIS/061/MOD11A1", band="NDVI")
+
+
+def test_settings_defaults_are_albedo_without_mask():
+    s = set_anomaly_settings()
+    assert s.resolved() == ("MODIS/061/MCD43A3", "Albedo_BSA_vis", 0.001)
+    assert s.mask_water is False

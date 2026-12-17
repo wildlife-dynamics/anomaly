@@ -24,7 +24,9 @@ base:
       current_start: "2020-01-01"
       current_end: "2024-12-31"
     anomaly_settings:
-      dataset: "Albedo (MODIS MCD43A3, visible black-sky)"
+      collection: "MODIS/061/MCD43A3"
+      band: "Albedo_BSA_vis"
+      mask_water: false
       baseline: "month"
     groupers:
       groupers:
@@ -57,7 +59,9 @@ overall:
       current_start: "2020-01-01"
       current_end: "2024-12-31"
     anomaly_settings:
-      dataset: "Albedo (MODIS MCD43A3, visible black-sky)"
+      collection: "MODIS/061/MCD43A3"
+      band: "Albedo_BSA_vis"
+      mask_water: false
       baseline: "overall"
     groupers:
       groupers:

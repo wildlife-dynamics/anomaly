@@ -14,7 +14,8 @@ from ecoscope.platform.tasks.filter._filter import (
 from pydantic import Field
 from wt_registry import register
 
-from ._config import AnomalySettings, Dataset, resolve_dataset  # noqa: F401
+from ._collection import build_collection
+from ._config import AnomalySettings
 
 
 def series_from_ee_frame(
@@ -77,15 +78,14 @@ def get_ee_series(
     import ee
     from ecoscope.io import eetools  # type: ignore[import-untyped]
 
-    coll_id, band_name, factor = settings.resolved()
+    _, band_name, factor = settings.resolved()
 
     img_coll = (
-        ee.ImageCollection(coll_id)
+        build_collection(ee, settings)
         .filterDate(
             baseline_time_range.historical_start.isoformat(),
             baseline_time_range.current_end.isoformat(),
         )
-        .select(band_name)
         .sort("system:time_start")
     )
 
