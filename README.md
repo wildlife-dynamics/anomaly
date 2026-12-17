@@ -1,6 +1,6 @@
 # Anomaly
 
-An Ecoscope workflow that shows how far a satellite measurement departs from what is normal for your area. You pick a dataset (albedo, NDVI, or your own Earth Engine band), a reference period that defines "normal", and an analysis period. For each region you get a chart, a map and data files.
+An Ecoscope workflow that shows how far a satellite measurement departs from what is normal for your area. You pick an Earth Engine collection and band (albedo, NDVI or land surface temperature), a reference period that defines "normal", and an analysis period. For each region you get a chart, a map and data files.
 
 Status: in QA. The calculation lives in `tasks/anomaly_tasks` for now and will move to the Ecoscope task library after approval.
 
@@ -32,7 +32,8 @@ For every region of interest:
 |---|---|
 | **Spatial Features Group** | The EarthRanger group whose polygons are the regions. Each polygon is analysed on its own. |
 | **Reference and Analysis Periods** | Three dates: *historical start*, *current start* and *current end*. The reference is the time from the historical start up to (not including) the current start. The analysis runs from the current start to the current end, and **the last day you choose is included**. |
-| **Dataset** | *Albedo* (MODIS MCD43A3, visible black-sky), *NDVI* (MODIS MYD13A1, 16-day) or *Custom*. Presets are converted to real units. For Custom, enter the Earth Engine collection id, the band and a scale factor that turns stored values into real units. |
+| **Collection** and **Band** | Two dropdowns. *MODIS/061/MCD43A3* has the albedo bands (Albedo_BSA_* black-sky, Albedo_WSA_* white-sky; vis, nir or shortwave). *MODIS/061/MYD13A1* has NDVI and EVI. *MODIS/061/MOD11A1* has land surface temperature (LST_Day_1km, LST_Night_1km, in kelvin). The band must belong to the collection, otherwise the run stops with a message listing the bands that do. Values are converted to real units for you. |
+| **Mask Water Bodies** | Off by default. On, lakes and other water are left out of the series and the map. MYD13A1 uses its own land/water flag; the other collections use the MODIS MOD44W water mask. |
 | **Reference Value** | *month*: compare each image with the average of the same calendar month in the reference period (removes the seasonal cycle). *week* (ISO week), *day_of_year* and *modis_16_day* do the same by week, by day of the year or by MODIS 16-day period. *overall*: one average for the whole reference period. A week or day with no image in the reference period (for example week 53) adds nothing. |
 | **Group by** | Leave as Region of Interest. |
 | **Files to save** | CSV, Parquet or both. |

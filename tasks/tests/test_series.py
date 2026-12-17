@@ -1,39 +1,27 @@
 import pandas as pd
 import pytest
-from anomaly_tasks._series import resolve_dataset, series_from_ee_frame
+from anomaly_tasks._config import resolve_dataset
+from anomaly_tasks._series import series_from_ee_frame
 
 
-def test_presets_resolve_with_scale_factors():
-    coll, band, factor = resolve_dataset(
-        "NDVI (MODIS MYD13A1 16-day)", None, None, None
+def test_catalogue_gives_scale_factors():
+    assert resolve_dataset("MODIS/061/MYD13A1", "NDVI") == (
+        "MODIS/061/MYD13A1",
+        "NDVI",
+        0.0001,
     )
-    assert (coll, band, factor) == ("MODIS/061/MYD13A1", "NDVI", 0.0001)
-    assert (
-        resolve_dataset("Albedo (MODIS MCD43A3, visible black-sky)", None, None, None)[
-            1
-        ]
-        == "Albedo_BSA_vis"
-    )
+    assert resolve_dataset("MODIS/061/MCD43A3", "Albedo_BSA_vis")[2] == 0.001
+    assert resolve_dataset("MODIS/061/MOD11A1", "LST_Day_1km")[2] == 0.02
 
 
-def test_preset_ignores_custom_fields():
-    assert (
-        resolve_dataset("NDVI (MODIS MYD13A1 16-day)", "other", "other", 5.0)[0]
-        == "MODIS/061/MYD13A1"
-    )
+def test_band_must_belong_to_collection():
+    with pytest.raises(ValueError, match="not in MODIS/061/MCD43A3"):
+        resolve_dataset("MODIS/061/MCD43A3", "NDVI")
 
 
-def test_custom_needs_collection_and_band():
-    with pytest.raises(ValueError, match="collection"):
-        resolve_dataset("Custom", None, "B1", 1.0)
-    with pytest.raises(ValueError, match="band"):
-        resolve_dataset("Custom", "X/Y", "", 1.0)
-    assert resolve_dataset("Custom", "X/Y", "B1", 0.5) == ("X/Y", "B1", 0.5)
-
-
-def test_unknown_dataset_rejected():
+def test_unknown_collection_rejected():
     with pytest.raises(ValueError, match="Unknown"):
-        resolve_dataset("Mystery", None, None, None)
+        resolve_dataset("Mystery", "NDVI")
 
 
 def _ee_frame():

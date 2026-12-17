@@ -119,6 +119,8 @@
           "enum": [
             "overall",
             "month",
+            "week",
+            "day_of_year",
             "modis_16_day"
           ],
           "title": "Reference Value",
@@ -198,16 +200,6 @@
           "title": "Filetypes",
           "type": "array",
           "uniqueItems": true
-        },
-        "columns": {
-          "default": null,
-          "description": "Dataframe columns to persist, in this order. Leave empty to persist all columns.",
-          "ecoscope:advanced": true,
-          "items": {
-            "type": "string"
-          },
-          "title": "Columns",
-          "type": "array"
         }
       },
       "required": [],
@@ -422,20 +414,6 @@
           "title": ""
         }
       }
-    },
-    "roi_html_layer": {
-      "additionalProperties": false,
-      "properties": {
-        "data_url": {
-          "default": null,
-          "description": "URL to a GeoJSON file to visualize.",
-          "title": "Data Url",
-          "type": "string"
-        }
-      },
-      "type": "object",
-      "required": [],
-      "title": "Create ROI Outline Layer for HTML Map"
     }
   },
   "$defs": {
@@ -568,12 +546,6 @@
         "baseline"
       ]
     },
-    "persist_anomaly_data": {
-      "ui:order": [
-        "filetypes",
-        "columns"
-      ]
-    },
     "Anomaly Map": {
       "ui:order": [
         "anomaly_tile",
@@ -598,8 +570,7 @@
       "groupers",
       "roi",
       "persist_anomaly_data",
-      "Anomaly Map",
-      "roi_html_layer"
+      "Anomaly Map"
     ]
   },
   "additionalProperties": false

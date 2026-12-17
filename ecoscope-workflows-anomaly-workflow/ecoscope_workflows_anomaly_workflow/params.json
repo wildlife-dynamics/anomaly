@@ -195,16 +195,6 @@
           "title": "Filetypes",
           "type": "array",
           "uniqueItems": true
-        },
-        "columns": {
-          "default": null,
-          "description": "Dataframe columns to persist, in this order. Leave empty to persist all columns.",
-          "ecoscope:advanced": true,
-          "items": {
-            "type": "string"
-          },
-          "title": "Columns",
-          "type": "array"
         }
       },
       "required": [],
@@ -419,20 +409,6 @@
       "type": "object",
       "required": [],
       "title": ""
-    },
-    "roi_html_layer": {
-      "additionalProperties": false,
-      "properties": {
-        "data_url": {
-          "default": null,
-          "description": "URL to a GeoJSON file to visualize.",
-          "title": "Data Url",
-          "type": "string"
-        }
-      },
-      "type": "object",
-      "required": [],
-      "title": "Create ROI Outline Layer for HTML Map"
     }
   },
   "$defs": {
@@ -559,12 +535,6 @@
         "baseline"
       ]
     },
-    "persist_anomaly_data": {
-      "ui:order": [
-        "filetypes",
-        "columns"
-      ]
-    },
     "ui:order": [
       "workflow_details",
       "gee_client",
@@ -575,8 +545,7 @@
       "roi",
       "persist_anomaly_data",
       "anomaly_tile",
-      "base_maps",
-      "roi_html_layer"
+      "base_maps"
     ]
   },
   "additionalProperties": false

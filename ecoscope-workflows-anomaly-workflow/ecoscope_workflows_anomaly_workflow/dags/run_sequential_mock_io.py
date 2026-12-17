@@ -286,6 +286,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
             sanitize=True,
             filename_prefix="anomaly",
+            columns=[],
             **(params.get("persist_anomaly_data") or {}),
         )
         .mapvalues(argnames=["df"], argvalues=anomaly_calc)
@@ -626,6 +627,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
                 "line_width_units": "pixels",
             },
             legend=None,
+            data_url=None,
             zoom=False,
             tooltip_columns=None,
             **(params.get("roi_html_layer") or {}),

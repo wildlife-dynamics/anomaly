@@ -22,6 +22,7 @@ from pydantic import Field
 from pydantic.json_schema import SkipJsonSchema
 from wt_registry import register
 
+from ._collection import build_collection
 from ._config import AnomalySettings
 from ._core import grouping_key
 
@@ -181,7 +182,7 @@ def create_anomaly_tile(
 
     baseline = settings.baseline
     check_map_baseline(baseline)
-    coll_id, band_name, factor = settings.resolved()
+    _, _, factor = settings.resolved()
     palette = palette or DEFAULT_PALETTE
 
     roi_gdf = roi.to_crs("EPSG:4326")  # type: ignore[operator]
@@ -190,7 +191,7 @@ def create_anomaly_tile(
     hs = baseline_time_range.historical_start.isoformat()
     cs = baseline_time_range.current_start.isoformat()
     ce = baseline_time_range.current_end.isoformat()
-    base = ee.ImageCollection(coll_id).select(band_name)
+    base = build_collection(ee, settings)
     historic = base.filterDate(hs, cs)
     current = base.filterDate(cs, ce)
 
