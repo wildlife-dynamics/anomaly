@@ -118,72 +118,11 @@ def _grouped_cumulative(ee, historic, current, unit):  # noqa: ANN001, ANN202
     return ee.ImageCollection.fromImages(parts).sum()
 
 
-@register(tags=["io"])
-def create_anomaly_tile(
-    client: Annotated[
-        EarthEngineClient,
-        Field(description="A named Google EarthEngine connection.", exclude=True),
-    ],
-    roi: Annotated[
-        AnyGeoDataFrame,
-        Field(description="Region of interest to clip the raster to.", exclude=True),
-    ],
-    baseline_time_range: Annotated[
-        BaselineTimeRange,
-        Field(
-            description="Historic start, analysis start and analysis end.", exclude=True
-        ),
-    ],
-    settings: Annotated[
-        AnomalySettings,
-        Field(description="Dataset and reference settings.", exclude=True),
-    ],
-    scale: Annotated[
-        int,
-        AdvancedField(
-            default=500, description="Resolution in metres for the map and GeoTIFF."
-        ),
-    ] = 500,
-    palette: Annotated[
-        list[str] | SkipJsonSchema[None],
-        AdvancedField(
-            default=None,
-            description="Colour palette, below-reference colour first, as hex strings.",
-        ),
-    ] = None,
-    opacity: Annotated[
-        float, Field(description="Opacity of the layer (0.0 to 1.0).", ge=0.0, le=1.0)
-    ] = 0.7,
-    root_path: Annotated[
-        str | SkipJsonSchema[None],
-        Field(
-            description="Root path for persisting the GeoTIFF. If None, the export is skipped.",
-            exclude=True,
-        ),
-    ] = None,
-    filename_prefix: Annotated[
-        str | SkipJsonSchema[None],
-        AdvancedField(
-            default=None, description="Optional filename prefix for the GeoTIFF."
-        ),
-    ] = None,
-) -> Annotated[BitmapLayerDefinition, Field()]:
-    """Per-pixel cumulative anomaly over the analysis period, as a map layer and a GeoTIFF.
-
-    Each image in the analysis period has its reference subtracted at every pixel, and the differences are
-    added up. The reference is the mean of the historic period, taken overall, per calendar month, per ISO
-    week, per day of year or per MODIS 16-day period. Colours run from red (below the reference) to green (above it) and are centred on
-    zero. Large regions can exceed Earth Engine's memory limits; use a coarser scale or a smaller region.
-    """
-    import base64
-
-    import ee
-    import requests
-
+def _cumulative_image(ee, roi, baseline_time_range, settings):  # noqa: ANN001, ANN202
+    """Cumulative anomaly image clipped to the region, with the region as an Earth Engine geometry and a GeoDataFrame."""
     baseline = settings.baseline
     check_map_baseline(baseline)
     _, _, factor = settings.resolved()
-    palette = palette or DEFAULT_PALETTE
 
     roi_gdf = roi.to_crs("EPSG:4326")  # type: ignore[operator]
     ee_geometry = ee.Geometry(roi_gdf.dissolve().geometry.iloc[0].__geo_interface__)
@@ -237,6 +176,60 @@ def create_anomaly_tile(
         else current.map(diff).sum()
     )
     cumulative = summed.multiply(factor).clip(ee_geometry)
+    return cumulative, ee_geometry, roi_gdf
+
+
+@register(tags=["io"])
+def create_anomaly_tile(
+    client: Annotated[
+        EarthEngineClient,
+        Field(description="A named Google EarthEngine connection.", exclude=True),
+    ],
+    roi: Annotated[
+        AnyGeoDataFrame,
+        Field(description="Region of interest to clip the raster to.", exclude=True),
+    ],
+    baseline_time_range: Annotated[
+        BaselineTimeRange,
+        Field(
+            description="Historic start, analysis start and analysis end.", exclude=True
+        ),
+    ],
+    settings: Annotated[
+        AnomalySettings,
+        Field(description="Dataset and reference settings.", exclude=True),
+    ],
+    scale: Annotated[
+        int,
+        AdvancedField(default=500, description="Resolution in metres for the map."),
+    ] = 500,
+    palette: Annotated[
+        list[str] | SkipJsonSchema[None],
+        AdvancedField(
+            default=None,
+            description="Colour palette, below-reference colour first, as hex strings.",
+        ),
+    ] = None,
+    opacity: Annotated[
+        float, Field(description="Opacity of the layer (0.0 to 1.0).", ge=0.0, le=1.0)
+    ] = 0.7,
+) -> Annotated[BitmapLayerDefinition, Field()]:
+    """Per-pixel cumulative anomaly over the analysis period, as a map layer.
+
+    Each image in the analysis period has its reference subtracted at every pixel, and the differences are
+    added up. The reference is the mean of the historic period, taken overall, per calendar month, per ISO
+    week, per day of year or per MODIS 16-day period. Colours run from red (below the reference) to green (above it) and are centred on
+    zero. Large regions can exceed Earth Engine's memory limits; use a coarser scale or a smaller region.
+    """
+    import base64
+
+    import ee
+    import requests
+
+    palette = palette or DEFAULT_PALETTE
+    cumulative, ee_geometry, roi_gdf = _cumulative_image(
+        ee, roi, baseline_time_range, settings
+    )
 
     stats = cumulative.reduceRegion(
         reducer=ee.Reducer.minMax(), geometry=ee_geometry, bestEffort=True, scale=scale
@@ -280,24 +273,69 @@ def create_anomaly_tile(
         title="Cumulative anomaly",
     )
 
-    if root_path is not None:
-        download_url = cumulative.getDownloadURL(
-            {
-                "region": ee_geometry,
-                "scale": scale,
-                "format": "GEO_TIFF",
-                "crs": "EPSG:4326",
-            }
-        )
-        tif = requests.get(download_url)
-        tif.raise_for_status()
-        prefix = filename_prefix or "anomaly"
-        _persist_bytes(
-            tif.content,
-            root_path,
-            f"{prefix}_{hashlib.sha256(tif.content).hexdigest()[:7]}.tif",
-        )
-
     return BitmapLayerDefinition(
         image=data_uri, bounds=bounds, opacity=opacity, legend=legend
+    )
+
+
+@register(tags=["io"])
+def export_anomaly_geotiff(
+    client: Annotated[
+        EarthEngineClient,
+        Field(description="A named Google EarthEngine connection.", exclude=True),
+    ],
+    roi: Annotated[
+        AnyGeoDataFrame,
+        Field(description="Region of interest to clip the raster to.", exclude=True),
+    ],
+    baseline_time_range: Annotated[
+        BaselineTimeRange,
+        Field(
+            description="Historic start, analysis start and analysis end.", exclude=True
+        ),
+    ],
+    settings: Annotated[
+        AnomalySettings,
+        Field(description="Dataset and reference settings.", exclude=True),
+    ],
+    root_path: Annotated[
+        str,
+        Field(description="Root path for persisting the GeoTIFF.", exclude=True),
+    ],
+    scale: Annotated[
+        int,
+        AdvancedField(default=500, description="Resolution in metres of the GeoTIFF."),
+    ] = 500,
+    filename_prefix: Annotated[
+        str | SkipJsonSchema[None],
+        AdvancedField(
+            default=None, description="Optional filename prefix for the GeoTIFF."
+        ),
+    ] = None,
+) -> Annotated[str, Field(description="Path of the saved GeoTIFF.")]:
+    """Save the per-pixel cumulative anomaly of one region as a GeoTIFF, in the units of the dataset."""
+    import ee
+    import requests
+
+    cumulative, ee_geometry, _ = _cumulative_image(
+        ee, roi, baseline_time_range, settings
+    )
+    download_url = cumulative.getDownloadURL(
+        {
+            "region": ee_geometry,
+            "scale": scale,
+            "format": "GEO_TIFF",
+            "crs": "EPSG:4326",
+        }
+    )
+    response = requests.get(download_url)
+    if not response.ok:
+        raise RuntimeError(
+            f"Earth Engine could not export the GeoTIFF ({response.status_code}): {response.text[:500]}"
+        )
+    prefix = filename_prefix or "anomaly"
+    return _persist_bytes(
+        response.content,
+        root_path,
+        f"{prefix}_{hashlib.sha256(response.content).hexdigest()[:7]}.tif",
     )

@@ -12,7 +12,7 @@ For every region of interest:
 - **Anomaly map.** The same sum for every pixel, in red (below the reference) to green (above it), centred on zero, with a legend.
 - **Files** (Files tab, and the results folder):
   - the time series as CSV and/or Parquet: `value`, `reference`, `difference` and `cumulative_anomaly` for each image date
-  - the anomaly as a GeoTIFF for GIS software
+  - the anomaly as a GeoTIFF for GIS software, at 500 m, in the dataset's units (open it in QGIS or similar; macOS Preview cannot)
   - the map and the chart as HTML pages
 
 ## Before you start
@@ -57,4 +57,5 @@ For every region of interest:
 - The map is calculated at 500 m (the MODIS resolution), so small regions look coarse.
 - Very large regions can exceed Earth Engine's limits. Use a smaller region if a run fails on the map step. The error message states Earth Engine's reason.
 - Runs with a long reference period can take several minutes.
+- With **Mask Water Bodies** on, a region with no water in it gives exactly the same result as with it off. That is expected.
 - Days with no image are carried forward in the chart and do not change the total.

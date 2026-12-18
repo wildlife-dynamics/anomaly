@@ -141,3 +141,14 @@ def test_map_groups_images_by_day_of_year():
 
 def test_map_groups_nothing_for_no_images():
     assert group_times_by_key([], "week") == {}
+
+
+def test_geotiff_is_its_own_task():
+    import inspect
+
+    import anomaly_tasks
+    from anomaly_tasks import create_anomaly_tile, export_anomaly_geotiff
+
+    assert "export_anomaly_geotiff" in anomaly_tasks.__all__
+    assert "root_path" not in inspect.signature(create_anomaly_tile).parameters
+    assert "root_path" in inspect.signature(export_anomaly_geotiff).parameters
