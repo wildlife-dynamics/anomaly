@@ -46,6 +46,7 @@ IO_TASKS_IMPORTABLE_REFERENCES = [
     "ecoscope.platform.tasks.io.get_spatial_features_group",
     "anomaly_tasks.get_ee_series",
     "anomaly_tasks.create_anomaly_tile",
+    "anomaly_tasks.export_anomaly_geotiff",
 ]
 
 yaml = ruamel.yaml.YAML(typ="safe")

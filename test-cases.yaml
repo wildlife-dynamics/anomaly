@@ -9,6 +9,7 @@ base:
   mock_io_overrides:
     anomaly_tasks.get_ee_series: dev/fixtures/series/series.parquet
     anomaly_tasks.create_anomaly_tile: dev/fixtures/tile/tile.json
+    anomaly_tasks.export_anomaly_geotiff: dev/fixtures/geotiff/geotiff.json
   params:
     workflow_details:
       name: "Anomaly Workflow"
@@ -44,6 +45,7 @@ overall:
   mock_io_overrides:
     anomaly_tasks.get_ee_series: dev/fixtures/series/series.parquet
     anomaly_tasks.create_anomaly_tile: dev/fixtures/tile/tile.json
+    anomaly_tasks.export_anomaly_geotiff: dev/fixtures/geotiff/geotiff.json
   params:
     workflow_details:
       name: "Anomaly Workflow"

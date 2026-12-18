@@ -50,6 +50,12 @@ create_anomaly_tile = create_func_magicmock(  # 🧪
     anchor="anomaly_tasks",  # 🧪
     func_name="create_anomaly_tile",  # 🧪
 )  # 🧪
+from ecoscope.platform.tasks.results import set_base_maps as set_base_maps
+
+export_anomaly_geotiff = create_func_magicmock(  # 🧪
+    anchor="anomaly_tasks",  # 🧪
+    func_name="export_anomaly_geotiff",  # 🧪
+)  # 🧪
 from anomaly_tasks import collect_result_files as collect_result_files
 from ecoscope.platform.tasks.groupby import groupbykey as groupbykey
 from ecoscope.platform.tasks.results import (
@@ -68,7 +74,6 @@ from ecoscope.platform.tasks.results import merge_tile_layers as merge_tile_laye
 from ecoscope.platform.tasks.results import (
     persist_geoarrow_for_pydeck as persist_geoarrow_for_pydeck,
 )
-from ecoscope.platform.tasks.results import set_base_maps as set_base_maps
 from ecoscope.platform.tasks.results._pydeck import (
     create_geoarrow_polygon_layer as create_geoarrow_polygon_layer,
 )
@@ -391,8 +396,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             settings=anomaly_settings,
             scale=500,
             palette=None,
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            filename_prefix="anomaly_geotiff",
             **(params.get("anomaly_tile") or {}),
         )
         .mapvalues(argnames=["roi"], argvalues=split_roi_groups)
@@ -413,6 +416,31 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(**(params.get("base_maps") or {}))
         .call()
+    )
+
+    anomaly_geotiff = (
+        task(export_anomaly_geotiff)
+        # 🧪 validation omitted for mocked IO task (returns pre-loaded example data)
+        .set_task_instance_id("anomaly_geotiff")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                any_is_empty_df,
+                any_dependency_skipped,
+            ],
+            unpack_depth=1,
+        )
+        .partial(
+            client=gee_client,
+            baseline_time_range=baseline_range,
+            settings=anomaly_settings,
+            scale=500,
+            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            filename_prefix="anomaly_geotiff",
+            **(params.get("anomaly_geotiff") or {}),
+        )
+        .mapvalues(argnames=["roi"], argvalues=split_roi_groups)
     )
 
     roi_crs = (
@@ -720,6 +748,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
                 persist_anomaly_data,
                 persist_anomaly_chart,
                 persist_anomaly_map,
+                anomaly_geotiff,
             ],
             **(params.get("anomaly_file_paths") or {}),
         )

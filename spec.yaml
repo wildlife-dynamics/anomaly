@@ -46,7 +46,7 @@ requirements:
     channel: https://repo.prefix.dev/ecoscope-workflows/
   # Workflow-local task package (./tasks), published to the custom channel by publish.yml.
   - name: anomaly-tasks
-    version: "==0.1.0rc2"
+    version: "==0.1.0rc3"
     channel: https://repo.prefix.dev/ecoscope-workflows-custom/
   # ecoscope-platform already declares this exact pydeck dependency. It is re-stated
   # here as a workaround for a known issue, as in the ndvi workflow:
@@ -212,14 +212,25 @@ workflow:
           settings: ${{ workflow.anomaly_settings.return }}
           scale: 500
           palette: null
-          root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
-          filename_prefix: anomaly_geotiff
         mapvalues:
           argnames: roi
           argvalues: ${{ workflow.split_roi_groups.return }}
       - name: ""
         id: base_maps
         task: set_base_maps
+  - name: Export Anomaly GeoTIFF
+    id: anomaly_geotiff
+    task: export_anomaly_geotiff
+    partial:
+      client: ${{ workflow.gee_client.return }}
+      baseline_time_range: ${{ workflow.baseline_range.return }}
+      settings: ${{ workflow.anomaly_settings.return }}
+      scale: 500
+      root_path: ${{ env.ECOSCOPE_WORKFLOWS_RESULTS }}
+      filename_prefix: anomaly_geotiff
+    mapvalues:
+      argnames: roi
+      argvalues: ${{ workflow.split_roi_groups.return }}
   # EarthRanger spatial features carry no CRS guarantee and the pydeck data_url
   # path does no reprojection, so pin the ROI to EPSG:4326 before persisting.
   - name: Convert ROI CRS
@@ -386,6 +397,7 @@ workflow:
         - ${{ workflow.persist_anomaly_data.return }}
         - ${{ workflow.persist_anomaly_chart.return }}
         - ${{ workflow.persist_anomaly_map.return }}
+        - ${{ workflow.anomaly_geotiff.return }}
   - name: Collect Result Files
     id: collect_files
     task: collect_result_files
