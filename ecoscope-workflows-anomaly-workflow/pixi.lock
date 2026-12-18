@@ -86,7 +86,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fastar-0.12.0-py312hb5aec0e_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fontconfig-2.18.4-h4db4eae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fonttools-4.69.1-py312h8b7ec3f_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-ha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h83a4d98_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/freexl-2.0.0-h1f12c17_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fribidi-1.0.18-h7cc23a3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/frozenlist-1.8.0-py312hd8b35f9_1.conda
@@ -149,8 +149,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libevent-2.1.13-h5348a74_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-ha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h5e6c136_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-hfc2019e_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h287fe76_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgd-2.3.3-h664153b_14.conda
@@ -171,7 +171,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libharfbuzz-devel-15.2.0-h3ca84f1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libhwloc-2.15.0-default_hd7c4d0c_1001.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.1-h7cc23a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.2-h7cc23a3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libkml-1.3.0-h813e83d_1024.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h5e43f62_mkl.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/liblapacke-3.11.0-12_hdba1596_mkl.conda
@@ -199,8 +199,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-hf739112_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h1814cea_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-262.2-h26e0ef7_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-262.2-h26e0ef7_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-263-h26e0ef7_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-263-h26e0ef7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libthrift-0.25.0-h06f262d_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libtiff-4.7.2-hcc2c06a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libutf8proc-2.12.0-h485b5c2_1.conda
@@ -362,9 +362,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/executing-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -386,7 +386,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-2.63.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-httplib2-0.4.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-core-2.9.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-resumable-media-2.11.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
@@ -553,7 +553,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xarray-einstats-0.11.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xyzservices-2026.9.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-2.47.1-pyh4616a5c_5.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-earthranger-io-core-0.0.31-pyh4616a5c_0.conda
@@ -612,7 +612,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fastar-0.12.0-py312he52f78d_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fontconfig-2.18.4-ha4b22b4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fonttools-4.69.1-py312he7c6268_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freetype-2.15.0-h8af1aa0_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freetype-2.15.0-h3c7014a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freexl-2.0.0-hb8db170_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fribidi-1.0.18-h5bc82ec_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/frozenlist-1.8.0-py312h4346b9d_1.conda
@@ -675,8 +675,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libevent-2.1.13-h5c01fa6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libexpat-2.11.0-h4154aff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libffi-3.7.0-hdaad0be_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h8af1aa0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h9cc7050_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h22914b5_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h4195f3e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-ng-16.2.0-he9431aa_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgd-2.3.3-h2750e8a_14.conda
@@ -696,7 +696,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libharfbuzz-15.2.0-h6547967_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libharfbuzz-devel-15.2.0-h6547967_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libiconv-1.18-h1ea5142_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.1-h5bc82ec_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.2-h5bc82ec_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libkml-1.3.0-hd91eeaa_1024.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblapack-3.11.0-12_h88aeb00_openblas.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblapacke-3.11.0-12_hb558247_openblas.conda
@@ -725,8 +725,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.55.0-hd30aa83_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libssh2-1.11.1-h82fc6c2_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-262.2-hd1ea486_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-262.2-hd1ea486_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-263-hd1ea486_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-263-hd1ea486_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libthrift-0.25.0-hbe67a72_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libtiff-4.7.2-h45f9f85_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libutf8proc-2.12.0-h18e32c9_1.conda
@@ -883,9 +883,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/executing-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -907,7 +907,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-2.63.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-httplib2-0.4.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-core-2.9.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-resumable-media-2.11.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
@@ -1074,7 +1074,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xarray-einstats-0.11.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xyzservices-2026.9.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-2.47.1-pyh4616a5c_5.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-earthranger-io-core-0.0.31-pyh4616a5c_0.conda
@@ -1136,9 +1136,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/executing-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -1160,7 +1160,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-2.63.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-httplib2-0.4.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-core-2.9.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-resumable-media-2.11.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
@@ -1377,7 +1377,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/fastar-0.12.0-py312hc1bfc04_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/fontconfig-2.18.4-h0555eca_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/fonttools-4.69.1-py312hb2825a9_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/freetype-2.15.0-h694c41f_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/freetype-2.15.0-h0239fbc_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/freexl-2.0.0-ha51acb7_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/fribidi-1.0.18-hd115831_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/frozenlist-1.8.0-py312h83c7783_1.conda
@@ -1432,8 +1432,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libevent-2.1.13-hf6fecaa_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.11.0-h3332baf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.7.0-h6b3a05b_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h694c41f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h226b024_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h9b258c2_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h1c59d29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgcc-16.2.0-h13771c8_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgd-2.3.3-h97aa0a2_14.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgdal-core-3.10.3-hb8c6b92_27.conda
@@ -1448,7 +1448,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libhwloc-2.15.0-default_h714a4ab_1001.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libiconv-1.18-h4ae439b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libintl-1.0-h98e67c8_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.1-hd115831_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.2-h75c7e09_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libkml-1.3.0-h8a1d91b_1024.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/liblapack-3.9.0-20_osx64_mkl.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/liblapacke-3.9.0-20_osx64_mkl.conda
@@ -1571,7 +1571,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-ha1762fc_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-2.47.1-pyh4616a5c_5.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-earthranger-io-core-0.0.31-pyh4616a5c_0.conda
@@ -1634,9 +1634,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/executing-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -1658,7 +1658,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-2.63.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-httplib2-0.4.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-core-2.9.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-resumable-media-2.11.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
@@ -1874,7 +1874,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fastar-0.12.0-py312he664ba8_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fontconfig-2.18.4-he47a414_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fonttools-4.69.1-py312h70663e9_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/freetype-2.15.0-hce30654_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/freetype-2.15.0-hada4c1b_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/freexl-2.0.0-hdc332e9_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fribidi-1.0.18-hb001647_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/frozenlist-1.8.0-py312h9c9cfc3_1.conda
@@ -1929,8 +1929,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libevent-2.1.13-h4b5715a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-hce30654_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h2127bc0_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-h5ce3bf5_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h28dbd38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgcc-16.2.0-h3cf6597_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgd-2.3.3-h1d22e79_14.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgdal-core-3.10.3-h9991b8b_27.conda
@@ -1944,7 +1944,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libharfbuzz-devel-15.2.0-h3aa0ed0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libiconv-1.18-he4c29f2_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libintl-1.0-hae62183_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.1-hb001647_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.2-hbfe8426_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libkml-1.3.0-h83659a1_1024.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblapack-3.11.0-12_hcb0d94e_accelerate.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblapacke-3.11.0-12_hbdd07e9_accelerate.conda
@@ -2062,7 +2062,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-hd9a3630_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-2.47.1-pyh4616a5c_5.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-earthranger-io-core-0.0.31-pyh4616a5c_0.conda
@@ -2121,9 +2121,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/executing-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -2145,7 +2145,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-2.63.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-auth-httplib2-0.4.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-core-2.9.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-resumable-media-2.11.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
@@ -2356,7 +2356,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/fastar-0.12.0-py312h69c7c2f_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fontconfig-2.18.4-hbf4c354_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fonttools-4.69.1-py312h86e620d_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/freetype-2.15.0-h57928b3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/freetype-2.15.0-h25e3418_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/freexl-2.0.0-h037be62_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/fribidi-1.0.18-hfd05255_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/frozenlist-1.8.0-py312hfdf67e6_1.conda
@@ -2404,8 +2404,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/libevent-2.1.13-hc903f1e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h57928b3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h4182333_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h11686cb_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h54d2aa6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgcc-16.2.0-h110b43a_8.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgd-2.3.3-hbf34b05_14.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgdal-core-3.10.3-h6e9dab2_27.conda
@@ -2420,7 +2420,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libintl-0.22.5-h5728263_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libintl-devel-0.22.5-h5728263_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.2-h6590445_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libkml-1.3.0-h74b88fe_1024.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/liblapack-3.11.0-12_hf9ab0e9_mkl.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/liblapacke-3.11.0-12_h3ae206f_mkl.conda
@@ -2546,7 +2546,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-1.3.2-h6590445_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-2.47.1-pyh4616a5c_5.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-earthranger-io-core-0.0.31-pyh4616a5c_0.conda
@@ -2592,8 +2592,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libre2-11-2026.12.08-h02ca46f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-h0737f62_100.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-262.2-h26e0ef7_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-262.2-h26e0ef7_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-263-h26e0ef7_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-263-h26e0ef7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libuv-1.52.1-h280c20c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda
@@ -2639,9 +2639,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -2719,7 +2719,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -2751,8 +2751,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libre2-11-2026.12.08-h830d6c4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.55.0-hd26f1b6_100.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-262.2-hd1ea486_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-262.2-hd1ea486_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-263-hd1ea486_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-263-hd1ea486_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuuid-2.42.4-hd6fdeab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuv-1.52.1-h80f16a2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda
@@ -2799,9 +2799,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -2879,7 +2879,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -2902,9 +2902,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -3031,7 +3031,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/yarl-1.25.1-py313h9967e5f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -3055,9 +3055,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -3183,7 +3183,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yarl-1.25.1-py313h8c536fb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -3206,9 +3206,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -3334,7 +3334,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/yarl-1.25.1-py313hd650c13_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -3407,8 +3407,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libevent-2.1.13-h5348a74_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-ha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h5e6c136_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-hfc2019e_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h287fe76_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_8.conda
@@ -3417,7 +3417,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgoogle-cloud-storage-3.14.2-h66cfe47_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libgrpc-1.85.4-hcdf7605_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.1-h7cc23a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.2-h7cc23a3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.5-h7cc23a3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libmpdec-4.0.0-hb03c661_2.conda
@@ -3435,8 +3435,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-hf739112_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h1814cea_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-262.2-h26e0ef7_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-262.2-h26e0ef7_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-263-h26e0ef7_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-263-h26e0ef7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libthrift-0.25.0-h06f262d_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libtiff-4.7.2-h57b6509_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libutf8proc-2.12.0-h485b5c2_1.conda
@@ -3511,9 +3511,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -3607,7 +3607,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/microsoft/linux-64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -3672,8 +3672,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libevent-2.1.13-h5c01fa6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libexpat-2.11.0-h4154aff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libffi-3.7.0-hdaad0be_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h8af1aa0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h9cc7050_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h22914b5_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h4195f3e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgfortran-16.2.0-he9431aa_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgfortran5-16.2.0-hc864f27_8.conda
@@ -3682,7 +3682,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgoogle-cloud-storage-3.14.2-h268444d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgrpc-1.85.4-hc69556d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libiconv-1.18-h1ea5142_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.1-h5bc82ec_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.2-h5bc82ec_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblapack-3.11.0-12_h88aeb00_openblas.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblzma-5.8.5-h5bc82ec_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libmpdec-4.0.0-he30d5cf_2.conda
@@ -3700,8 +3700,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.55.0-hd30aa83_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libssh2-1.11.1-h82fc6c2_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_8.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-262.2-hd1ea486_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-262.2-hd1ea486_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-263-hd1ea486_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-263-hd1ea486_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libthrift-0.25.0-hbe67a72_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libtiff-4.7.2-he0136db_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libutf8proc-2.12.0-h18e32c9_1.conda
@@ -3777,9 +3777,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -3873,7 +3873,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/microsoft/linux-aarch64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -3897,9 +3897,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -4049,8 +4049,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libevent-2.1.13-hf6fecaa_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.11.0-h3332baf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.7.0-h6b3a05b_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h694c41f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h226b024_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h9b258c2_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h1c59d29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgcc-16.2.0-h13771c8_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgfortran-16.2.0-h7e5c614_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgfortran5-16.2.0-h2539e6c_8.conda
@@ -4058,7 +4058,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgoogle-cloud-storage-3.14.2-h5523163_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libgrpc-1.85.4-h6866409_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libiconv-1.18-h4ae439b_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.1-hd115831_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.2-h75c7e09_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/liblapack-3.11.0-12_h859234e_openblas.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/liblzma-5.8.5-ha1762fc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libmpdec-4.0.0-ha1e9b39_2.conda
@@ -4133,7 +4133,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda: https://conda.anaconda.org/microsoft/osx-64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -4158,9 +4158,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -4309,8 +4309,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libevent-2.1.13-h4b5715a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-hce30654_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h2127bc0_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-h5ce3bf5_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h28dbd38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgcc-16.2.0-h3cf6597_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgfortran-16.2.0-h07b0088_8.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgfortran5-16.2.0-hdb7a957_8.conda
@@ -4318,7 +4318,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgoogle-cloud-storage-3.14.2-h17c969b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgrpc-1.85.4-h5e70af3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libiconv-1.18-he4c29f2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.1-hb001647_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.2-hbfe8426_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblapack-3.11.0-12_hd9741b5_openblas.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.5-hd9a3630_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libmpdec-4.0.0-h84a0fba_2.conda
@@ -4393,7 +4393,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda: https://conda.anaconda.org/microsoft/osx-arm64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -4417,9 +4417,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-auth-5.6.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gcloud-aio-pubsub-6.3.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/google-api-core-2.46.2-pyh5ded981_0.conda
@@ -4563,14 +4563,14 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/libevent-2.1.13-hc903f1e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h57928b3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h4182333_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h11686cb_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h54d2aa6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgoogle-cloud-3.14.2-hd64e1af_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgoogle-cloud-storage-3.14.2-he1f485d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libgrpc-1.85.4-hcb9a861_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libhwloc-2.15.0-default_hae90fe0_1001.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.2-h6590445_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/liblapack-3.11.0-12_hf9ab0e9_mkl.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.5-h6590445_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libmpdec-4.0.0-hfd05255_2.conda
@@ -4642,7 +4642,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda: https://conda.anaconda.org/microsoft/win-64/playwright-1.55.0-py313_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/ecoscope-eda-core-0.2.4-pyh4616a5c_0.conda
-      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.3.0-pyh4616a5c_0.conda
+      - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-gcp-0.8.0-pyh4616a5c_0.conda
       - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-runner-0.4.0-pyh4616a5c_0.conda
@@ -5778,19 +5778,19 @@ packages:
   run_exports: {}
   size: 3914580
   timestamp: 1796332067744
-- conda: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-ha770c72_0.conda
-  sha256: bd4790c10285fcef01639075cce78e601dd815e26ecb87ea01f6e6f3f51da800
-  md5: 8f587d5105f7cc17ca5cfb2c230f2a0c
+- conda: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h83a4d98_1.conda
+  sha256: b866f0aae4629c1eed4a6e8d031715ff1ca48bd3eb3c51956043a903cdc96e71
+  md5: 3a4270639906e2b3f2c8bd90991d8a48
   depends:
-  - libfreetype 2.15.0 ha770c72_0
-  - libfreetype6 2.15.0 h5e6c136_0
+  - libfreetype ==2.15.0 hfc2019e_1
+  - libfreetype6 ==2.15.0 h287fe76_1
   license: GPL-2.0-only OR FTL
   run_exports:
     weak:
     - libfreetype >=2.15.0
     - libfreetype6 >=2.15.0
-  size: 175216
-  timestamp: 1796236519247
+  size: 183930
+  timestamp: 1797536183152
 - conda: https://conda.anaconda.org/conda-forge/linux-64/freexl-2.0.0-h1f12c17_3.conda
   sha256: 2be93e21acabadd6f32a830f328d23e4c6369898df0f69396c2c37be6ef0d15e
   md5: 4a0a8fd87ee4767db791047546f56501
@@ -7058,29 +7058,29 @@ packages:
     - libffi >=3.7.0,<3.8.0a0
   size: 68004
   timestamp: 1787753412298
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-ha770c72_0.conda
-  sha256: e57e404fda60d34374eb7c7bce217af9d42c54c4cccfc7b37efceffa15bb8794
-  md5: 21c9cdb6ae69670a5a5066255af07a65
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-hfc2019e_1.conda
+  sha256: 31df990f6cdf702ed12bca4e6dd69c7837fcb8dd9dcec7606801d5a02f0493e4
+  md5: 9885d99615971cab260efb37bdf5ada0
   depends:
   - libfreetype6 >=2.15.0
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 8686
-  timestamp: 1796236517929
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h5e6c136_0.conda
-  sha256: 62c78e23a7493fb6552906b6fed459817a1185f54e98b461db061f1cfef918a5
-  md5: f756c213f1e03c398681a103d6071147
+  size: 13860
+  timestamp: 1797536183152
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h287fe76_1.conda
+  sha256: d4c51ad1bae8592bd0d02576370e4b5be30c94276622ff60e06bf707b0b0a0c3
+  md5: eb5fd4b4eb8f15319fb0762d06a0d188
   depends:
   - __glibc >=2.17,<3.0.a0
   - libgcc >=15
   - libpng >=1.6.59,<1.7.0a0
   - libzlib >=1.3.2,<2.0a0
   constrains:
-  - freetype >=2.15.0
+  - freetype >=2.13.3
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 401958
-  timestamp: 1796236517341
+  size: 450226
+  timestamp: 1797536183152
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda
   sha256: 95d27d2942f5fc6e381bfd5e3113476aa67e92a79f74c482685fb423cc114618
   md5: 0301913580532546d44d35f917044f76
@@ -7483,9 +7483,9 @@ packages:
     - libiconv >=1.18,<2.0a0
   size: 789471
   timestamp: 1787033836207
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.1-h7cc23a3_0.conda
-  sha256: 2f7d092a3212884825c43814575225fde8a9190611bc0e38c55e0dae45e329ac
-  md5: 5fd2b2218f7c28c71e95738a4fffaf78
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libjpeg-turbo-3.2.2-h7cc23a3_0.conda
+  sha256: 6f2c34fb811e56b5cc553cc4f1542ec99ae52124f2e14a75800699f9d3557495
+  md5: 73f8a19282a26716b45e45ca4b4d1995
   depends:
   - __glibc >=2.17,<3.0.a0
   - libgcc >=15
@@ -7494,9 +7494,9 @@ packages:
   license: IJG AND BSD-3-Clause AND Zlib
   run_exports:
     weak:
-    - libjpeg-turbo >=3.2.1,<4.0a0
-  size: 653905
-  timestamp: 1793157024388
+    - libjpeg-turbo >=3.2.2,<4.0a0
+  size: 654408
+  timestamp: 1797571308250
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libkml-1.3.0-h813e83d_1024.conda
   sha256: 609f6132a698a9ce61e5e2ee493044e32e4998f063dd06f39f3003a21a1de505
   md5: b39062245a399d9bfa6d59910c405778
@@ -8045,28 +8045,28 @@ packages:
   run_exports: {}
   size: 6616511
   timestamp: 1797026987181
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-262.2-h26e0ef7_2.conda
-  sha256: 5656130e3d79a8e22482e0e41abb1b1a5280bbe309387d22f5909c350ddeef1e
-  md5: 6ad7602a9ef83cdf191862742281299a
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd-263-h26e0ef7_0.conda
+  sha256: c28ca04d292e825ca24f3da40a5774a3a94a39c7432e4074b56e02e1f923fdfb
+  md5: fc1118efe0b835305f8255d5f0f228bc
   depends:
-  - libsystemd0 262.2 h26e0ef7_2
+  - libsystemd0 263 h26e0ef7_0
   license: LGPL-2.1-or-later
   run_exports:
     weak:
-    - libsystemd0 >=262.2
-  size: 80605
-  timestamp: 1795933747987
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-262.2-h26e0ef7_2.conda
-  sha256: 224e65feded17aeedbb354c089b838151c6c77c5a6dfc539853d92fa9cdff8a1
-  md5: 4e9b8824e71fb2d7fa78c5f91deb0118
+    - libsystemd0 >=263
+  size: 85458
+  timestamp: 1797568044363
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libsystemd0-263-h26e0ef7_0.conda
+  sha256: 542ec6e2d23c271625605107ea56dd77815eab57aada4053f1701b0caab31f5f
+  md5: 533230e967855ff440385e79c95e8a52
   depends:
   - __glibc >=2.17,<3.0.a0
   - libcap >=2.78,<2.79.0a0
   - libgcc >=15
   license: LGPL-2.1-or-later
   run_exports: {}
-  size: 575553
-  timestamp: 1795933745169
+  size: 609117
+  timestamp: 1797568042354
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libthrift-0.25.0-h06f262d_3.conda
   sha256: e58787d6e0ee632f3b8d315ae9284fecbd6ce113e3c6fda003567243cd4ad14c
   md5: e9559eab0e064b29f7c220b5eb1058ff
@@ -11468,19 +11468,19 @@ packages:
   run_exports: {}
   size: 3876446
   timestamp: 1796331812419
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freetype-2.15.0-h8af1aa0_0.conda
-  sha256: 19968af076d092faeb9015bd4a1311bd84f0825d3ceb6affb2ede94e63889c3a
-  md5: 71d6796fd57e821db940fbc0690f2b4e
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freetype-2.15.0-h3c7014a_1.conda
+  sha256: 7411ce5d6f980ee74f107301e1428bca47aa4619f9fb041a98baf32318456b76
+  md5: 98242b35ea566e6404b0f6bce382b638
   depends:
-  - libfreetype 2.15.0 h8af1aa0_0
-  - libfreetype6 2.15.0 h9cc7050_0
+  - libfreetype ==2.15.0 h22914b5_1
+  - libfreetype6 ==2.15.0 h4195f3e_1
   license: GPL-2.0-only OR FTL
   run_exports:
     weak:
     - libfreetype >=2.15.0
     - libfreetype6 >=2.15.0
-  size: 175791
-  timestamp: 1796236497723
+  size: 183852
+  timestamp: 1797536156221
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freexl-2.0.0-hb8db170_3.conda
   sha256: 6abccced2944ecc9097e27508cd848acfec3b67a83fd06ca23fc92086e54d7a1
   md5: 7ef8c7db67a0b0b2050779fe72f72fcf
@@ -12634,28 +12634,28 @@ packages:
     - libffi >=3.7.0,<3.8.0a0
   size: 63137
   timestamp: 1787753382033
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h8af1aa0_0.conda
-  sha256: 9e7500cf82fe7d56b4897dda506a1c0a47bc3804759fedfa8d50c5297086c955
-  md5: 980074ecf68e5c54f0044be32547e707
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype-2.15.0-h22914b5_1.conda
+  sha256: c8a90d2773b358196de3604b6696b8709bf5a262dc47755d956b2aa39edd6c64
+  md5: f8cee00ad39a96a6347700380eb47290
   depends:
   - libfreetype6 >=2.15.0
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 8646
-  timestamp: 1796236495649
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h9cc7050_0.conda
-  sha256: 3c90642318e021ffc241670f040a7699c23ca20a75ec4c64d60e09adcd336d35
-  md5: 19892008b3554c9a64e3bd58e6d87b1a
+  size: 13844
+  timestamp: 1797536156221
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libfreetype6-2.15.0-h4195f3e_1.conda
+  sha256: d78863314d5eac361827eba222ca512f0397eb5fb4487dc8b5ec6761bc2f4682
+  md5: 31f82c8c97de5345c0c9faf7d0597a3a
   depends:
   - libgcc >=15
-  - libpng >=1.6.59,<1.7.0a0
   - libzlib >=1.3.2,<2.0a0
+  - libpng >=1.6.59,<1.7.0a0
   constrains:
-  - freetype >=2.15.0
+  - freetype >=2.13.3
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 461245
-  timestamp: 1796236494632
+  size: 529127
+  timestamp: 1797536156221
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_8.conda
   sha256: 23180b598e71bbd7d6ed41e39255bc22678ad049e456853004339a88ff761dad
   md5: fd22c1b79a33ffe4bc1d85749c4308c6
@@ -13021,9 +13021,9 @@ packages:
     - libiconv >=1.18,<2.0a0
   size: 785924
   timestamp: 1787033793216
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.1-h5bc82ec_0.conda
-  sha256: 7282bf482155fac749a1a67e86bfa542688e316d165abc98f54ba957c32dd2ce
-  md5: f5aeab53e843e559e535125fb3fa5eb1
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjpeg-turbo-3.2.2-h5bc82ec_0.conda
+  sha256: 1a4e01f59ae0462cb9d3a84d86a8f660facd486349e80eeb3671fe72bc4f88c0
+  md5: 71eb08d4b5cf8aee1320f93e23b21b79
   depends:
   - libgcc >=15
   constrains:
@@ -13031,9 +13031,9 @@ packages:
   license: IJG AND BSD-3-Clause AND Zlib
   run_exports:
     weak:
-    - libjpeg-turbo >=3.2.1,<4.0a0
-  size: 711400
-  timestamp: 1793157003731
+    - libjpeg-turbo >=3.2.2,<4.0a0
+  size: 711838
+  timestamp: 1797571336641
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libkml-1.3.0-hd91eeaa_1024.conda
   sha256: 64885026b7d0eae9793a35109bc9a0dda509e75bfc445ecde1c9548099a40208
   md5: 6d46eeddc056a0d6e28a500c86c9e856
@@ -13533,27 +13533,27 @@ packages:
   run_exports: {}
   size: 6245126
   timestamp: 1797026645961
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-262.2-hd1ea486_2.conda
-  sha256: f4686e286ca5ddd3b7670e70fda141503ad3bc47e185e2a95d020f590f3d8ed6
-  md5: 5b366161ad9bd03a0b524804b9e0459f
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd-263-hd1ea486_0.conda
+  sha256: 627359421b23ff84932a35b3aa50b63b6a8d40947d09a8f1dd295172cd1d2a4e
+  md5: 87a1932a122d55640fb316bc71e8b049
   depends:
-  - libsystemd0 262.2 hd1ea486_2
+  - libsystemd0 263 hd1ea486_0
   license: LGPL-2.1-or-later
   run_exports:
     weak:
-    - libsystemd0 >=262.2
-  size: 80381
-  timestamp: 1795933700110
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-262.2-hd1ea486_2.conda
-  sha256: 640ed30954b57d65bd53f759c9ea8109227bf60388746dcf023fd886fac04ce7
-  md5: a93660b91ee746fa8a8234f35149d199
+    - libsystemd0 >=263
+  size: 85823
+  timestamp: 1797568003973
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsystemd0-263-hd1ea486_0.conda
+  sha256: 6441a1fd0c5de29572d49e704f6ff0af013e361943d1da8af71032fbd36bbc94
+  md5: 5e40c29e80836ee48c92611afbb3e305
   depends:
   - libcap >=2.78,<2.79.0a0
   - libgcc >=15
   license: LGPL-2.1-or-later
   run_exports: {}
-  size: 595945
-  timestamp: 1795933696926
+  size: 633661
+  timestamp: 1797568002034
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libthrift-0.25.0-hbe67a72_3.conda
   sha256: faf859067961b333473488687959601322b21300055150a8a422e2a6ea011b4a
   md5: eb1fb01ed92c2cf45f86b2118adae9cf
@@ -16388,11 +16388,11 @@ packages:
   run_exports: {}
   size: 32653
   timestamp: 1791894647138
-- conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.1-h541d78e_0.conda
-  sha256: 9c614b7c8351ca42e06811040bb5d540f8b5f3141a249006ae0d1cd31a279d7d
-  md5: 675557b362eb44bd1d4eab2b4918af39
+- conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-0.168.2-h3699644_0.conda
+  sha256: cc545fa16007c90ebb90fe153c68f5b94193865f88508af1182a9aa0a8bbad22
+  md5: 2e64751da8c275cc358cb6f60e10be1b
   depends:
-  - fastapi-core ==0.168.1 pyh5ded981_0
+  - fastapi-core ==0.168.2 pyh5ded981_0
   - email_validator
   - fastapi-cli
   - fastar
@@ -16406,10 +16406,9 @@ packages:
   - python-multipart
   - uvicorn-standard
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 4967
-  timestamp: 1797363175573
+  size: 4971
+  timestamp: 1797557543646
 - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-cli-0.0.34-pyh5ded981_0.conda
   sha256: c7c7b290f7eed33a207400623d95e8bfeaf569f980e8d89865bff1318bb92c58
   md5: c464348df4f3e29eeec41b9b215a5969
@@ -16424,9 +16423,9 @@ packages:
   run_exports: {}
   size: 20745
   timestamp: 1797265556115
-- conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.1-pyh5ded981_0.conda
-  sha256: 1a1c0bf7bdfc5e33aeb8ce781837bd92e37da336f5c8a5a077ee9a0537a0b8b8
-  md5: 178902ea721f43aa1aa036ec28bfaa1b
+- conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.2-pyh5ded981_0.conda
+  sha256: 8b8e4b76769d3201f868ebe93232b0d1a23dad6bd1c2affcbcf6f2bf6c8a249b
+  md5: bcc0116334ef4d7d27ddd0c87e7deebf
   depends:
   - python >=3.11
   - annotated-doc >=0.0.2
@@ -16451,10 +16450,9 @@ packages:
   - python-multipart >=0.0.18
   - uvicorn-standard >=0.12.0
   license: MIT
-  license_family: MIT
   run_exports: {}
-  size: 129293
-  timestamp: 1797363175573
+  size: 129600
+  timestamp: 1797557543646
 - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.6.0-pyh5ded981_0.conda
   sha256: d0ef2d2d43cff65eaf7cd4dd9934b8b238cb5c3ea507999a1615fc4587d7c883
   md5: 9f4b6dfeed385f6c77cc7ba3c305df68
@@ -16838,9 +16836,9 @@ packages:
   run_exports: {}
   size: 125635
   timestamp: 1794513804763
-- conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.1-pyh5ded981_0.conda
-  sha256: d0ed2b41c4cf985c953ed7cf2140b68f170c422e7b6fa8fafc1d94a881be9e6e
-  md5: 1f10d9219344e31c8e0fcc79042314cd
+- conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-storage-3.18.2-pyh5ded981_0.conda
+  sha256: 48e4a57b66988a6e2d453798894bd1ba8006f947d2c737752947b857be8d6eaf
+  md5: f75af76eb0672aa9c246ac4161821afe
   depends:
   - python >=3.11
   - google-auth >=2.26.1,<3.0.0
@@ -16857,10 +16855,9 @@ packages:
   - grpc-google-iam-v1 >=0.14.2,<1.0.0
   - python
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 218530
-  timestamp: 1797037541812
+  size: 219129
+  timestamp: 1797554497231
 - conda: https://conda.anaconda.org/conda-forge/noarch/google-cloud-trace-1.21.0-pyh5ded981_0.conda
   sha256: b8dcba69cb4021eb1e3ebc0118dab6277594d40d301f64c0f3ca02416904cfb1
   md5: 359a5f76bf1b7a9599bcd0110eadb367
@@ -20701,19 +20698,19 @@ packages:
   run_exports: {}
   size: 3789384
   timestamp: 1796331904947
-- conda: https://conda.anaconda.org/conda-forge/osx-64/freetype-2.15.0-h694c41f_0.conda
-  sha256: e9615d6892bb4a8d2fdc46db036a8ace1c174a858d265f7668b403e58c59093e
-  md5: 5b8a1e1e78e5e44ac3a12e5e259cf186
+- conda: https://conda.anaconda.org/conda-forge/osx-64/freetype-2.15.0-h0239fbc_1.conda
+  sha256: 4d1f169c298ae8397b645f09157b65d15b4f211e29e71b08306b0992b6ccc938
+  md5: e7b34755f801911e7a492394b170b639
   depends:
-  - libfreetype 2.15.0 h694c41f_0
-  - libfreetype6 2.15.0 h226b024_0
+  - libfreetype ==2.15.0 h9b258c2_1
+  - libfreetype6 ==2.15.0 h1c59d29_1
   license: GPL-2.0-only OR FTL
   run_exports:
     weak:
     - libfreetype >=2.15.0
     - libfreetype6 >=2.15.0
-  size: 175161
-  timestamp: 1796237018890
+  size: 185368
+  timestamp: 1797536255764
 - conda: https://conda.anaconda.org/conda-forge/osx-64/freexl-2.0.0-ha51acb7_3.conda
   sha256: 3eac0cc1910c17d3f1e48bb76cf1c73020f0ead7f6c1a0adfc4e2c8c186aadd5
   md5: ac4514dca0a002f89439b83978e73e64
@@ -21824,28 +21821,28 @@ packages:
     - libffi >=3.7.0,<3.8.0a0
   size: 60786
   timestamp: 1787754056669
-- conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h694c41f_0.conda
-  sha256: 519c7083f666d9d62a91accdf115769f6ea823fadef09cf95ee8296ac19c6a58
-  md5: 9599b28ae1527268493350c1600a733f
+- conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype-2.15.0-h9b258c2_1.conda
+  sha256: 7ca3641a6399e5e637b794a245b1fd8d12e350b8fe99ad0fe0bef4f7f74bd5d8
+  md5: 10083e4305bc48387d01954485e2572e
   depends:
   - libfreetype6 >=2.15.0
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 8454
-  timestamp: 1796237014192
-- conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h226b024_0.conda
-  sha256: f1afdf6b518e6eb54534b819bf73af8e2d1b90a63b36ad54a76dc2eecd726d81
-  md5: 7b23ea6f08ae93bcb653b8722771ab2f
+  size: 13841
+  timestamp: 1797536255764
+- conda: https://conda.anaconda.org/conda-forge/osx-64/libfreetype6-2.15.0-h1c59d29_1.conda
+  sha256: 005bd1ef175cf4c32a4bd5229a0b83e223e7106f805424382f81ad8bd2eb7d3a
+  md5: 8bb43a7f2a1526acee3ef413998552a6
   depends:
   - __osx >=11.0
-  - libpng >=1.6.59,<1.7.0a0
   - libzlib >=1.3.2,<2.0a0
+  - libpng >=1.6.59,<1.7.0a0
   constrains:
-  - freetype >=2.15.0
+  - freetype >=2.13.3
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 380123
-  timestamp: 1796237013018
+  size: 432226
+  timestamp: 1797536255764
 - conda: https://conda.anaconda.org/conda-forge/osx-64/libgcc-16.2.0-h13771c8_8.conda
   sha256: 5b58f3facad04829998da5d907abc0d60ffa3fbd0b16d45582289eadc41e0ea1
   md5: 0ca55980ce216fd4b4a61fb2b614007f
@@ -22166,9 +22163,9 @@ packages:
     - libintl >=1.0,<2.0a0
   size: 86768
   timestamp: 1794318577126
-- conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.1-hd115831_0.conda
-  sha256: 101188941d102ec036486d3deb8f6af449f1b08199c7d1abb9bf8a8c0e78eade
-  md5: 15e93de716b1d53948a68f0d12b2171c
+- conda: https://conda.anaconda.org/conda-forge/osx-64/libjpeg-turbo-3.2.2-h75c7e09_0.conda
+  sha256: 213e472481f9d73556147132840985b9a4a9741a49ccf3c87ead0b774777e98f
+  md5: 0f27e38e98ca1bd17a44ba5f78ddd54f
   depends:
   - __osx >=11.0
   constrains:
@@ -22176,9 +22173,9 @@ packages:
   license: IJG AND BSD-3-Clause AND Zlib
   run_exports:
     weak:
-    - libjpeg-turbo >=3.2.1,<4.0a0
-  size: 612047
-  timestamp: 1793157301546
+    - libjpeg-turbo >=3.2.2,<4.0a0
+  size: 611604
+  timestamp: 1797571578423
 - conda: https://conda.anaconda.org/conda-forge/osx-64/libkml-1.3.0-h8a1d91b_1024.conda
   sha256: 10c0d65b7401625e2265ab40e5b3b2666189bae863895a973cb5395b0efdc8f5
   md5: 43c69f8d4bafc7faf75bacb23da8b785
@@ -25801,19 +25798,19 @@ packages:
   run_exports: {}
   size: 3762237
   timestamp: 1796331830306
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/freetype-2.15.0-hce30654_0.conda
-  sha256: 8aba31c3f682cc66cb8236f42ee8302a004fcb85590eb508e6ab101c270920dc
-  md5: ad8cfe9a675cf4e3c32bad10d4fbb9b1
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/freetype-2.15.0-hada4c1b_1.conda
+  sha256: b952749927e4b508df234e08d4bbba2810b690f52e341a92915611199872a1d1
+  md5: 3a9d08aaa19de8073db36437cc87a799
   depends:
-  - libfreetype 2.15.0 hce30654_0
-  - libfreetype6 2.15.0 h2127bc0_0
+  - libfreetype ==2.15.0 h5ce3bf5_1
+  - libfreetype6 ==2.15.0 h28dbd38_1
   license: GPL-2.0-only OR FTL
   run_exports:
     weak:
     - libfreetype >=2.15.0
     - libfreetype6 >=2.15.0
-  size: 175211
-  timestamp: 1796236600355
+  size: 185160
+  timestamp: 1797536223901
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/freexl-2.0.0-hdc332e9_3.conda
   sha256: 6f95834db269a5e10060312d59766bffb23e89a9356f5f16488a98a17c11e1b6
   md5: c6745d77f98ee140182dd2910508e882
@@ -26926,28 +26923,28 @@ packages:
     - libffi >=3.7.0,<3.8.0a0
   size: 43637
   timestamp: 1787753403688
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-hce30654_0.conda
-  sha256: 5f2d2477026aaa7bde4e55b2c47e2a680e7f7deef8305645f6ef0f5f78283bd4
-  md5: e73515c6642db641ef0dccb50f4ad23d
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype-2.15.0-h5ce3bf5_1.conda
+  sha256: 3edc4842060571a323b261f21ce50bed4033433c55913f03728d138181330c81
+  md5: 1a729bdb6ca59e488c82d220778e89db
   depends:
   - libfreetype6 >=2.15.0
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 8465
-  timestamp: 1796236598991
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h2127bc0_0.conda
-  sha256: 82fbb17f3b115c71a1e8261de6a97c6f83a4f025872ff98446deaa15ec7d3e8e
-  md5: cf38942ef97a161c3c41a48f9d5907c5
+  size: 13824
+  timestamp: 1797536223901
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libfreetype6-2.15.0-h28dbd38_1.conda
+  sha256: 9403dbb1a0813d57f798d6c650334dcf085318b21ecdf21852c9e4c89b07fa99
+  md5: 4c5e6485ecc6df85034adf7bbaa2f9ac
   depends:
   - __osx >=11.0
   - libpng >=1.6.59,<1.7.0a0
   - libzlib >=1.3.2,<2.0a0
   constrains:
-  - freetype >=2.15.0
+  - freetype >=2.13.3
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 354823
-  timestamp: 1796236598571
+  size: 406326
+  timestamp: 1797536223901
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libgcc-16.2.0-h3cf6597_8.conda
   sha256: 8e707f77fa47edc5b3b64ad4a5cfab531fb24d25c0bd367bb9d085ff117bbb2a
   md5: fc03088c65b12dd5a3919d5b29ee91ef
@@ -27253,9 +27250,9 @@ packages:
     - libintl >=1.0,<2.0a0
   size: 75869
   timestamp: 1794316011447
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.1-hb001647_0.conda
-  sha256: 957469c69b3b9c9e6ae48dc1267c5c9dfe0db9e1aefa5fa9abf9798224aa23c9
-  md5: d420b10837f3b64259b1febf263b5f7a
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libjpeg-turbo-3.2.2-hbfe8426_0.conda
+  sha256: ecd906053c8e5701aaa66d8d094180d4dacd4c5858bdcd9dfa05f88be3c8af21
+  md5: 15c53612226e7aad11b0bc848703efb4
   depends:
   - __osx >=11.0
   constrains:
@@ -27263,9 +27260,9 @@ packages:
   license: IJG AND BSD-3-Clause AND Zlib
   run_exports:
     weak:
-    - libjpeg-turbo >=3.2.1,<4.0a0
-  size: 555606
-  timestamp: 1793156969006
+    - libjpeg-turbo >=3.2.2,<4.0a0
+  size: 569372
+  timestamp: 1797571304607
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libkml-1.3.0-h83659a1_1024.conda
   sha256: f77ed70478c43418fe81cef6d5bb04bab4e003d7d5b755b0a8cee6d2d8c9a323
   md5: 5f1b6cfd72d6931cc4fed8d57d3dca46
@@ -30706,20 +30703,20 @@ packages:
   run_exports: {}
   size: 3129028
   timestamp: 1796332112071
-- conda: https://conda.anaconda.org/conda-forge/win-64/freetype-2.15.0-h57928b3_0.conda
-  sha256: 6f07e25f826794707158bdcdd00a9aa846e37378211ed5154a3cca2607611238
-  md5: 3bd9f56400480a222203d8c33cefc247
+- conda: https://conda.anaconda.org/conda-forge/win-64/freetype-2.15.0-h25e3418_1.conda
+  sha256: 9ef2efb9791f741181678a8ccd471a89dcf2ad06a9334ebeceb2f747404985ed
+  md5: 5be3a4c4306343be0fd76f29f03e812a
   depends:
-  - libfreetype 2.15.0 h57928b3_0
-  - libfreetype6 2.15.0 h4182333_0
+  - libfreetype ==2.15.0 h11686cb_1
+  - libfreetype6 ==2.15.0 h54d2aa6_1
   - zlib
   license: GPL-2.0-only OR FTL
   run_exports:
     weak:
     - libfreetype >=2.15.0
     - libfreetype6 >=2.15.0
-  size: 186814
-  timestamp: 1796236577074
+  size: 196912
+  timestamp: 1797536164346
 - conda: https://conda.anaconda.org/conda-forge/win-64/freexl-2.0.0-h037be62_3.conda
   sha256: 32cb8a3f4c818bccf88bd82f1959f4a62f700234a0639009fc24b81aa5201b25
   md5: d6a473b8aa7f4c9a2e8d6dbfe4dac331
@@ -31694,30 +31691,30 @@ packages:
     - libffi >=3.7.0,<3.8.0a0
   size: 49992
   timestamp: 1787753517346
-- conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h57928b3_0.conda
-  sha256: 9f9e24a3b6590bdad8afa5fa09b4b64ea1e3d5faa7fa5bc5f2b87760772520ee
-  md5: 54db9478bc8291aaf063f2d587bc3153
+- conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h11686cb_1.conda
+  sha256: 46b587cb93479914368f265f47edad080840bcc3b93ae557e19641e734f00bac
+  md5: e9caf0f9df8514dd2bd0ec3344a7b397
   depends:
   - libfreetype6 >=2.15.0
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 8653
-  timestamp: 1796236575161
-- conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h4182333_0.conda
-  sha256: 8fd2dde1988dd33ad0ada05c0236c6f8bd6899744ce5051b57def61eb79efba2
-  md5: 3a2f255aeebfee6feace679184dc5172
+  size: 13882
+  timestamp: 1797536164346
+- conda: https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-h54d2aa6_1.conda
+  sha256: c796d3ab9be196dd3b4ceb5ec86ea355d601c0c8a1f61af77e5a87bbe7b1ec31
+  md5: 5baecef5a199fc0fa17ca22905257f95
   depends:
-  - libpng >=1.6.59,<1.7.0a0
-  - libzlib >=1.3.2,<2.0a0
-  - ucrt >=10.0.20348.0
   - vc >=14.3,<15
   - vc14_runtime >=14.44.35211
+  - ucrt >=10.0.20348.0
+  - libzlib >=1.3.2,<2.0a0
+  - libpng >=1.6.59,<1.7.0a0
   constrains:
-  - freetype >=2.15.0
+  - freetype >=2.13.3
   license: GPL-2.0-only OR FTL
   run_exports: {}
-  size: 353543
-  timestamp: 1796236574276
+  size: 396260
+  timestamp: 1797536164346
 - conda: https://conda.anaconda.org/conda-forge/win-64/libgcc-16.2.0-h110b43a_8.conda
   sha256: 828ee6b74b515adc493b388e2f8c254e9d29fd1abf86d9d735883bc9bb89d9b2
   md5: a4a98912cb077b91a18d4812fbb60737
@@ -32052,21 +32049,21 @@ packages:
     - libintl >=0.22.5,<1.0a0
   size: 42414
   timestamp: 1787841194162
-- conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda
-  sha256: 195be7b2ff1eeff02b31cf366437a38d84560c2f6c4facd56b2969024f50957f
-  md5: e2b8d430d6cde5e940c0d02c257273e0
+- conda: https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.2-h6590445_0.conda
+  sha256: d6b30fa18927a45e2c80d7b1c21f234bb91b7a5e4509a8ba939f0164a22aa03d
+  md5: 9cb287040b1cd8ad7a83829b6b0c3d1e
   depends:
   - ucrt >=10.0.20348.0
   - vc >=14.3,<15
-  - vc14_runtime >=14.44.35208
+  - vc14_runtime >=14.44.35211
   constrains:
   - jpeg <0.0.0a
   license: IJG AND BSD-3-Clause AND Zlib
   run_exports:
     weak:
-    - libjpeg-turbo >=3.2.1,<4.0a0
-  size: 990502
-  timestamp: 1793156991591
+    - libjpeg-turbo >=3.2.2,<4.0a0
+  size: 994742
+  timestamp: 1797571357438
 - conda: https://conda.anaconda.org/conda-forge/win-64/libkml-1.3.0-h74b88fe_1024.conda
   sha256: 3aa464592d2d418ea1bd14091b9c46b874af4fb65ba00044cb327f74410758bb
   md5: baac5b31c31d123168da9088c88ffb69
@@ -34759,15 +34756,15 @@ packages:
   license_family: Apache
   size: 27170521
   timestamp: 1756828811851
-- conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc2-pyh4616a5c_0.conda
-  sha256: 93ed50ae3f9279fd79c51b6827d6efedd47b4eee7d53281fe7191d7a593ebe59
-  md5: 3336813d9483f58e0b6b286f802e9327
+- conda: https://repo.prefix.dev/ecoscope-workflows-custom/noarch/anomaly-tasks-0.1.0rc3-pyh4616a5c_0.conda
+  sha256: 298b8f7e3bdc5214e4d82bac53e234f2b9098bfb595f5f38fd26b5ea4071a07b
+  md5: b23f35e886254d788810ceebe3da18df
   depends:
   - python
   license: BSD-3-Clause
   run_exports: {}
-  size: 19998
-  timestamp: 1797538467586
+  size: 20132
+  timestamp: 1797580871550
 - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/earthranger-client-1.0.49-pyh4616a5c_0.conda
   sha256: 9a3ac6384aafd7610a35b2a4c81413187ca9e886d364d955f0df54d1574a52d6
   depends:
@@ -34899,6 +34896,19 @@ packages:
   run_exports: {}
   size: 17808
   timestamp: 1793729769236
+- conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-contracts-0.4.0-pyh4616a5c_0.conda
+  sha256: 12e4a20d2d5972a11bff34ab78626de4de9f64e95c659b4788548d03df77d23e
+  md5: 8813d8bbf5ee67d36c927d4770f718f6
+  depends:
+  - python >=3.10,<3.16
+  - python >=3.10
+  - python *
+  - pydantic >=2.0.0,<3.0.0
+  - jsonschema >=4.0.0,<5.0.0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 18245
+  timestamp: 1797557368051
 - conda: https://repo.prefix.dev/ecoscope-workflows/noarch/wt-invokers-0.8.0-pyh4616a5c_0.conda
   sha256: 2b177ec96efa7fb3d04f7b7b6e350aa107a17c668b8db5d4a93fcfde11ca3fd7
   md5: 89209d662580b1c1c8662e3ebb0ed621

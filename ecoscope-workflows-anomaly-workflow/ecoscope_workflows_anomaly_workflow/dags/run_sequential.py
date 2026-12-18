@@ -6,6 +6,7 @@ from anomaly_tasks import calculate_anomaly as calculate_anomaly
 from anomaly_tasks import collect_result_files as collect_result_files
 from anomaly_tasks import create_anomaly_tile as create_anomaly_tile
 from anomaly_tasks import draw_anomaly_chart as draw_anomaly_chart
+from anomaly_tasks import export_anomaly_geotiff as export_anomaly_geotiff
 from anomaly_tasks import get_ee_series as get_ee_series
 from anomaly_tasks import set_anomaly_settings as set_anomaly_settings
 from anomaly_tasks import set_baseline_time_range as set_baseline_time_range
@@ -370,8 +371,6 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
             settings=anomaly_settings,
             scale=500,
             palette=None,
-            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
-            filename_prefix="anomaly_geotiff",
             **(params.get("anomaly_tile") or {}),
         )
         .mapvalues(argnames=["roi"], argvalues=split_roi_groups)
@@ -392,6 +391,31 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         )
         .partial(**(params.get("base_maps") or {}))
         .call()
+    )
+
+    anomaly_geotiff = (
+        task(export_anomaly_geotiff)
+        .validate()
+        .set_task_instance_id("anomaly_geotiff")
+        .handle_errors()
+        .with_tracing()
+        .skipif(
+            conditions=[
+                any_is_empty_df,
+                any_dependency_skipped,
+            ],
+            unpack_depth=1,
+        )
+        .partial(
+            client=gee_client,
+            baseline_time_range=baseline_range,
+            settings=anomaly_settings,
+            scale=500,
+            root_path=os.environ["ECOSCOPE_WORKFLOWS_RESULTS"],
+            filename_prefix="anomaly_geotiff",
+            **(params.get("anomaly_geotiff") or {}),
+        )
+        .mapvalues(argnames=["roi"], argvalues=split_roi_groups)
     )
 
     roi_crs = (
@@ -699,6 +723,7 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
                 persist_anomaly_data,
                 persist_anomaly_chart,
                 persist_anomaly_map,
+                anomaly_geotiff,
             ],
             **(params.get("anomaly_file_paths") or {}),
         )

@@ -21,7 +21,7 @@ version = ">=2.47.0,<2.48.0"
 channel = "https://repo.prefix.dev/ecoscope-workflows/"
 
 [dependencies.anomaly-tasks]
-version = "==0.1.0rc2"
+version = "==0.1.0rc3"
 channel = "https://repo.prefix.dev/ecoscope-workflows-custom/"
 
 [dependencies.pydeck]
