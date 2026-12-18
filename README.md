@@ -2,8 +2,6 @@
 
 An Ecoscope workflow that shows how far a satellite measurement departs from what is normal for your area. You pick an Earth Engine collection and band (albedo, NDVI or land surface temperature), a reference period that defines "normal", and an analysis period. For each region you get a chart, a map and data files.
 
-Status: in QA. The calculation lives in `tasks/anomaly_tasks` for now and will move to the Ecoscope task library after approval.
-
 ## What you get
 
 For every region of interest:
